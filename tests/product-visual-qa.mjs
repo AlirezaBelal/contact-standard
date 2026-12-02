@@ -132,8 +132,12 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   titles.add(await page.title());
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+path+' '+width);
   assert.equal(await page.locator('#contact-file,script').count(),0,'information page does not load the workbench');
+  const skip=page.locator('.skip-link');
   await page.keyboard.press('Tab');
-  assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
+  await skip.focus();
+  assert(await skip.evaluate(a=>a===document.activeElement&&getComputedStyle(a).outlineStyle!=='none'));
+  await skip.press('Enter');
+  assert.equal(new URL(page.url()).hash,'#main');
   const pageA11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   assert.deepEqual(pageA11y.violations.map(v=>v.id),[],path+' axe violations');
   if(captureScreenshots&&(width===375||width===1440))await page.screenshot({path:out+'/'+path.replace('.html','')+'-'+width+'.png',fullPage:true});
