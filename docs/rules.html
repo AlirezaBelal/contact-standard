@@ -17,7 +17,7 @@
 <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 <header class="site-header">
   <div class="nav wrap">
-    <a class="brand" href="./index.html"><img src="./favicon.svg" alt="" width="42" height="42"><span><strong>مخاطب‌یار</strong><small lang="en" dir="ltr" translate="no">Contact Standard</small></span></a>
+    <a class="brand" href="./index.html"><img src="./favicon.svg" alt="" width="42" height="42"><span><strong>مخاطب‌یار</strong><span class="brand-divider"> | </span><bdi lang="en" translate="no">Contact Standard</bdi></span></a>
     <nav aria-label="ناوبری اصلی">
       <a href="./index.html#workspace">ابزار پردازش</a>
       <a href="./rules.html" aria-current="page">قواعد پردازش</a>
@@ -30,25 +30,42 @@
   </div>
 </header>
 <main id="main" class="wrap info-page" tabindex="-1">
-  <div class="info-heading"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span><div><h1>قواعد پردازش</h1><p>قالب‌های ورودی، روش انتخاب شماره و معنای هشدارهای بازبینی را ببینید.</p></div></div>
-  <div class="docs">
-    <section aria-label="قواعد پردازش">
-        <section class="info-section"><h2>قالب شماره و روش انتخاب</h2>
+
+  <div class="info-layout rules-layout">
+  <div class="docs info-primary">
+    <section aria-labelledby="rules-title">
+  <div class="info-heading"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span><div><h1 id="rules-title">قواعد پردازش</h1><p>قالب‌های ورودی، روش انتخاب شماره و معنای هشدارهای بازبینی را ببینید.</p></div></div>
+        <section class="info-section" id="formats"><h2>قالب شماره و روش انتخاب</h2>
       <p>قالب‌های <code>09xxxxxxxxx</code>، <code>9xxxxxxxxx</code>، <code>989…</code>، <code>+989…</code> و <code>00989…</code> پذیرفته می‌شوند. ارقام فارسی و عربی تبدیل می‌شوند. فاصلهٔ معمولی، پرانتز، نقطه و خط تیره مجازند. متن، تلفن ثابت، نشانه‌گذاری نامعتبر، کاراکتر کنترلی و مقدار بیش از ۶۴ کاراکتر رد می‌شوند.</p>
       <div class="scroll"><table><caption>نمونه‌های ساختگی از نرمال‌سازی شماره</caption><thead><tr><th scope="col">ورودی</th><th scope="col">خروجی</th></tr></thead><tbody><tr><td><code>+98 912 000 0001</code></td><td><code>09120000001</code></td></tr><tr><td><code>۰۹۱۲-۰۰۰-۰۰۰۱</code></td><td><code>09120000001</code></td></tr><tr><td><code>02100000000</code></td><td>رد می‌شود</td></tr></tbody></table></div>
-      <p>اولویت انتخاب به‌ترتیب <bdi>MCI</bdi>، <bdi>Irancell</bdi>، <bdi>Rightel</bdi> و <bdi>Other/Unknown</bdi> است. در اولویت مساوی، ترتیب ستون‌ها تعیین‌کننده است. گروه پیش‌شماره تقریبی است و جابه‌جایی اپراتور را تشخیص نمی‌دهد. شماره‌های معتبر با پیش‌شمارهٔ نامشخص پذیرفته می‌شوند.</p>
+      <p>اولویت انتخاب به‌ترتیب <bdi>MCI</bdi>، <bdi>Irancell</bdi>، <bdi>Rightel</bdi> و <bdi>Other/Unknown</bdi> است. در اولویت مساوی، شمارهٔ ستون تعیین‌کننده است: ابزار از <bdi>Phone 1</bdi> تا <bdi>Phone 4</bdi> به‌ترتیب بررسی می‌کند، حتی اگر ستون‌ها در فایل جابه‌جا شده باشند. گروه پیش‌شماره تقریبی است و جابه‌جایی اپراتور را تشخیص نمی‌دهد. شماره‌های معتبر با پیش‌شمارهٔ نامشخص پذیرفته می‌شوند.</p>
     </section>
-    <section class="info-section"><h2>ستون‌های ورودی و محدودیت‌ها</h2>
+    <section class="info-section" id="columns"><h2>ستون‌های ورودی و محدودیت‌ها</h2>
       <dl class="limits-list"><div><dt>اندازهٔ فایل</dt><dd><bdi>1 MiB</bdi></dd></div><div><dt>ردیف داده</dt><dd>۱٬۰۰۰</dd></div><div><dt>کدگذاری</dt><dd><bdi>UTF-8</bdi></dd></div></dl>
       <p>ستون‌های <code>First Name</code>، <code>Last Name</code> و <code>Phone 1 - Value</code> الزامی‌اند. ستون‌های <code>Phone 2 - Value</code> تا <code>Phone 4 - Value</code> اختیاری‌اند. نام‌ها می‌توانند خالی باشند. ستون‌های دیگر نادیده گرفته می‌شوند. سرستون تکراری، کدگذاری نامعتبر یا تعداد ستون‌های ناهماهنگ باعث رد فایل می‌شود.</p>
     </section>
-    <section class="info-section"><h2>شمارهٔ مشترک و هشدارها</h2>
+    <section class="info-section" id="warnings"><h2>شمارهٔ مشترک و هشدارها</h2>
       <p>شماره‌های هم‌ارز در یک ردیف یک بار بررسی می‌شوند. شمارندهٔ «تکرار شمارهٔ انتخابی» فقط رخدادهای بعد از اولین انتخاب همان شماره را می‌شمارد. اگر یک شماره در سه ردیف انتخاب شود، شمارنده دو است. هر سه ردیف در خروجی می‌مانند. شمارهٔ مشترک به‌تنهایی هویت مشترک افراد را ثابت نمی‌کند.</p>
       <p>فیلتر بازبینی، ردیف‌های ردشده و هشدارهایی مانند مقدار نامعتبر، چند گزینهٔ معتبر، تکرار شمارهٔ انتخابی، نام خالی یا گروه نامشخص را نشان می‌دهد.</p>
     </section>
       </section>
   </div>
+  <aside class="docs info-complement" aria-label="راهنمای سریع قواعد">
+    <section><h2>فهرست بخش‌ها</h2><ul class="section-links"><li><a href="#formats">قالب و اولویت انتخاب</a></li><li><a href="#columns">ستون‌ها و محدودیت‌ها</a></li><li><a href="#warnings">شمارهٔ مشترک و هشدارها</a></li></ul></section>
+    <section><h2>خلاصهٔ سریع</h2><p>ابزار از هر ردیف حداکثر یک شمارهٔ موبایل معتبر انتخاب می‌کند. ردیف‌های پذیرفته‌شده با شمارهٔ استاندارد در خروجی می‌آیند.</p></section>
+    <section><h2>محدودیت‌های مرورگر</h2><p><bdi>1 MiB</bdi>، ۱٬۰۰۰ ردیف داده و کدگذاری <bdi>UTF-8</bdi>.</p></section>
+    <section><h2>نکات بازبینی</h2><p>پیش از دانلود، ردیف‌های ردشده و هشدارها را بررسی کنید. در صورت نیاز، فایل ورودی را اصلاح و دوباره پردازش کنید.</p><div class="info-actions"><a class="button secondary" href="./index.html#workspace">بازگشت به ابزار پردازش</a></div></section>
+  </aside>
+  </div>
 </main>
-<footer class="site-footer wrap"><div><strong>مخاطب‌یار</strong> <bdi lang="en">Contact Standard</bdi> <bdi class="version">v1.0.0</bdi></div><div class="footer-links"><a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline">GitHub</a><a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/LICENSE">مجوز MIT</a><a href="./privacy.html">حریم خصوصی</a><a href="./about.html">درباره ما</a></div></footer>
+<footer class="site-footer wrap">
+  <a class="brand footer-brand" href="./index.html"><img src="./favicon.svg" alt="" width="32" height="32"><span><strong>مخاطب‌یار</strong><span class="brand-divider"> | </span><bdi lang="en" translate="no">Contact Standard</bdi></span></a>
+  <div class="footer-links">
+    <a href="./about.html">درباره ما</a>
+    <a href="./privacy.html">حریم خصوصی</a>
+    <a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/LICENSE">مجوز MIT</a>
+    <a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline" lang="en">GitHub</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -117,6 +117,8 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
  const navLinks=page.getByRole('navigation').locator('a');
  const expectedNav=['index.html',...pages];
  assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('href'),'#workspace');
+ assert.equal(await page.locator('nav [aria-current="page"]').evaluate(link=>getComputedStyle(link).boxShadow),'none');
+ assert.equal(await page.getByText('v1.0.0',{exact:true}).count(),0);
  assert.equal(await page.locator('aside.docs').count(),0,'workbench has no guide sidebar');
  for(const [index,path] of pages.entries()){
   const destination=new URL(path,url).href;
@@ -131,6 +133,14 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   assert.deepEqual(await navLinks.evaluateAll(links=>links.slice(0,-1).map(a=>new URL(a.href).pathname.split('/').at(-1))),expectedNav);
   assert.equal(await navLinks.last().getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline');
   assert.equal(await page.locator('footer a[href="./about.html"]').count(),1);
+  assert.equal(await page.getByText('v1.0.0',{exact:true}).count(),0);
+  assert.equal(await page.getByText('1.0.0',{exact:true}).count(),0);
+  assert.equal(await page.locator('footer .footer-brand img').count(),1);
+  assert.equal(await page.locator('nav [aria-current="page"]').evaluate(link=>getComputedStyle(link).boxShadow),'none');
+  if(path==='rules.html'){
+   const targets=await page.locator('aside .section-links a').evaluateAll(links=>links.map(link=>Boolean(document.querySelector(link.hash))));
+   assert.deepEqual(targets,[true,true,true]);
+  }
   assert(await page.locator('main .button').evaluateAll(controls=>controls.every(control=>control.getBoundingClientRect().height>=44)));
   if(path==='privacy.html'){
    assert.equal(await page.locator('.info-section a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/SECURITY.md');
