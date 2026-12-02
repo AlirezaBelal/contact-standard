@@ -155,6 +155,7 @@ if (typeof document !== "undefined") {
   const reasons = { "no-mobile": "بدون شماره معتبر", invalid: "مقدار نامعتبر", multiple: "چند گزینه معتبر", shared: "رخداد بعدیِ شمارهٔ مشترک", unnamed: "بدون نام", unknown: "گروه پیش‌شماره نامشخص" };
   const count = new Intl.NumberFormat("fa-IR");
   const inputErrors = {
+    "multiple-files": "هر بار فقط یک فایل CSV انتخاب کنید.",
     size: "فایلی با حجم حداکثر ۱ مِبی‌بایت انتخاب کنید.",
     empty: "فایل خالی است. یک CSV دارای سرستون و داده انتخاب کنید.",
     rows: "این فایل بیش از ۱٬۰۰۰ ردیف دارد. آن را به چند فایل کوچک‌تر تقسیم کنید.",
@@ -227,13 +228,15 @@ if (typeof document !== "undefined") {
         ? `${label} ${count.format(result.stats.rejectedRows)} ردیف رد شد.`
         : label);
   }
-  fileInput.addEventListener("change", async () => {
-    const file = fileInput.files?.[0]; clear(true);
+  async function selectFile(files) {
+    const file = files?.[0];
+    clear(true);
     $("file-name").textContent = file?.name || "فایلی انتخاب نشده است";
     if (!file) { status("فایلی انتخاب نشده است."); return; }
     const ticket = generation;
     status("در حال خواندن فایل در همین تب…"); $("workspace").setAttribute("aria-busy", "true");
     try {
+      if (files.length > 1) throw new CsvInputError("multiple-files");
       if (file.size > MAX_CSV_BYTES) throw new CsvInputError("size");
       let buffer;
       try { buffer = await file.arrayBuffer(); } catch { throw new CsvInputError("read"); }
@@ -254,6 +257,24 @@ if (typeof document !== "undefined") {
         : inputErrors.read;
       $("file-error").hidden = false; status("فایل پذیرفته نشد. راهنمای خطا را بررسی کنید.");
     } finally { if (ticket === generation) $("workspace").setAttribute("aria-busy", "false"); }
+  }
+  fileInput.addEventListener("change", () => selectFile(fileInput.files));
+  const dropZone = $("drop-zone");
+  dropZone.addEventListener("dragover", event => {
+    if (!event.dataTransfer.types.includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    dropZone.setAttribute("data-dragging", "");
+  });
+  dropZone.addEventListener("dragleave", event => {
+    if (!dropZone.contains(event.relatedTarget)) dropZone.removeAttribute("data-dragging");
+  });
+  dropZone.addEventListener("drop", event => {
+    dropZone.removeAttribute("data-dragging");
+    if (!event.dataTransfer.files.length) return;
+    event.preventDefault();
+    fileInput.value = "";
+    selectFile(event.dataTransfer.files);
   });
   $("run").addEventListener("click", () => { clear(); records = sample; process("نمونه ساختگی پردازش شد. این ردیف‌ها متعلق به افراد واقعی نیستند."); });
   runFile.addEventListener("click", () => { if (records) process("پردازش محلی کامل شد. خروجی و هشدارها را پیش از دانلود بررسی کنید."); });

@@ -43,6 +43,24 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
  await page.locator('#view').selectOption('accepted');assert.equal(await page.locator('#result-rows tr').count(),4);
  await page.locator('#view').selectOption('review');assert.equal(await page.locator('#result-rows tr').count(),4);
  await page.locator('#reset').click();assert.equal(await page.locator('#result-rows tr').count(),0);assert(await page.locator('#export').isDisabled());
+ assert(await page.locator('#run-file').isDisabled());
+ const drop=files=>page.locator('#drop-zone').evaluate((zone,items)=>{
+  const transfer=new DataTransfer();
+  for(const [name,content] of items)transfer.items.add(new File([content],name,{type:'text/csv'}));
+  zone.dispatchEvent(new DragEvent('drop',{dataTransfer:transfer,bubbles:true,cancelable:true}));
+ },files);
+ await drop([['fictional-invalid.csv','wrong,columns\n1,2']]);
+ await page.locator('#file-error').waitFor();
+ assert(await page.locator('#run-file').isDisabled());
+ await drop([['fictional.csv',csv],['second-fictional.csv',csv]]);
+ await page.locator('#file-error').waitFor();
+ assert(await page.locator('#run-file').isDisabled());
+ await drop([['fictional-drop.csv',csv]]);
+ await page.locator('#run-file:enabled').waitFor();
+ assert.equal(await page.locator('#file-name').textContent(),'fictional-drop.csv');
+ await page.locator('#run-file').click();
+ assert.equal(await page.locator('#result-rows tr').count(),3);
+ await page.locator('#reset').click();
  await page.locator('#contact-file').setInputFiles({name:'fictional.csv',mimeType:'text/csv',buffer:Buffer.from('\uFEFF'+csv)});
  await page.locator('#run-file').waitFor({state:'visible'});await page.waitForFunction(()=>!document.querySelector('#run-file').disabled);
  await page.locator('#run-file').click();assert.equal(await page.locator('#result-rows tr').count(),3);assert.match(await page.locator('#contact-file').inputValue(),/fictional\.csv$/,'selected file remains visible');

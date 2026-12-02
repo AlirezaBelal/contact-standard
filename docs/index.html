@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="description" content="فایل مخاطبان را در مرورگر آماده و بازبینی کنید و خروجی CSV بگیرید.">
-  <meta name="theme-color" content="#243d72">
+  <meta name="theme-color" content="#233E78">
   <link rel="canonical" href="https://alirezabelal.github.io/iran-contact-data-pipeline/">
-  <title>Contact Standard | آماده‌سازی مخاطبان</title>
+  <title>مخاطب‌یار | Contact Standard</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css"><script src="./app.js" defer></script>
 </head>
@@ -16,9 +16,9 @@
 <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 <header class="site-header">
   <div class="nav wrap">
-    <a class="brand" href="#top" lang="en" dir="ltr" translate="no"><img src="./favicon.svg" alt="" width="32" height="32">Contact Standard</a>
+    <a class="brand" href="#top"><img src="./favicon.svg" alt="" width="42" height="42"><span><strong>مخاطب‌یار</strong><small lang="en" dir="ltr" translate="no">Contact Standard</small></span></a>
     <nav aria-label="ناوبری اصلی">
-      <a href="#workspace">ابزار پردازش</a>
+      <a class="nav-tool" href="#workspace">ابزار پردازش</a>
       <a href="#rules">قواعد پردازش</a>
       <a href="#how">راهنمای استفاده</a>
       <a href="#python">نسخهٔ CLI</a>
@@ -28,30 +28,40 @@
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
+  <div class="workspace-column">
   <div class="intro">
+    <div>
     <h1>آماده‌سازی مخاطبان</h1>
     <p>شماره‌های موبایل ایران را از یک فایل مجاز استانداردسازی کنید، نتیجه را بازبینی کنید و خروجی CSV بگیرید.</p>
+    <p class="local-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z"/><path d="m8 12 3 3 5-6"/></svg> پردازش محلی در همین تب</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 220 166" aria-hidden="true" focusable="false"><defs><linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e8fd"/></linearGradient><linearGradient id="badge" x2="0" y2="1"><stop stop-color="#5299f5"/><stop offset="1" stop-color="#195dc3"/></linearGradient></defs><path d="M7 103C10 50 58 16 108 25c49 8 94 0 104 47 10 49-41 77-106 76-61 0-103-7-99-45Z" fill="#e1edfc"/><path d="M58 25h63l30 30v77c0 8-5 13-13 13H58c-8 0-13-5-13-13V38c0-8 5-13 13-13Z" fill="url(#sheet)" stroke="#fff" stroke-width="2"/><path d="M121 25v22a8 8 0 0 0 8 8h22Z" fill="#80b1f4"/><path d="M62 50h39m-39 11h29m-29 54h47m-47 10h32" stroke="#88b3eb" stroke-width="3" stroke-linecap="round"/><rect x="59" y="70" width="64" height="32" rx="9" fill="url(#badge)"/><text x="91" y="92" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="700" font-size="17">CSV</text><circle cx="157" cy="120" r="29" fill="url(#badge)"/><g fill="#fff"><circle cx="151" cy="112" r="6"/><circle cx="167" cy="114" r="5"/><path d="M139 131v-2a12 12 0 0 1 24 0v2Zm26 0v-3c0-3-1-6-3-8a10 10 0 0 1 15 9v2Z"/></g></svg>
   </div>
   <noscript><p class="errors">برای پردازش در مرورگر JavaScript را فعال کنید یا از <a href="#python">نسخهٔ CLI</a> استفاده کنید.</p></noscript>
 <div class="workbench" id="workspace" dir="rtl">
 
 <div class="import-grid">
   <div class="file-panel">
+    <div id="drop-zone" class="drop-zone">
+      <span class="upload-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M12 17v-6m-3 3 3-3 3 3"/></svg></span>
+      <h2>فایل CSV خود را انتخاب کنید</h2>
+      <p>یا فایل را بکشید و اینجا رها کنید.</p>
     <label class="file-picker">
-      <span class="button primary">انتخاب فایل CSV</span>
+      <span class="button primary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v2M3 19l4-8h14l-4 8Z"/></svg> انتخاب فایل CSV</span>
       <input id="contact-file" name="contact-file" type="file" accept=".csv,text/csv" aria-label="انتخاب فایل CSV" aria-describedby="file-help file-error" disabled>
     </label>
     <bdi id="file-name" class="file-name">فایلی انتخاب نشده است</bdi>
-    <p id="file-help"><bdi>UTF-8</bdi>، حداکثر ۱ مِبی‌بایت و ۱٬۰۰۰ ردیف. فایل در همین تب خوانده می‌شود.</p>
+    </div>
+    <ul id="file-help" class="file-limits"><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg> <bdi>UTF-8</bdi></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg> حداکثر <bdi>1 MiB</bdi></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6Z M14 3v5h4M9 12h6m-6 4h6"/></svg> حداکثر ۱٬۰۰۰ ردیف</li></ul>
     <p id="file-error" class="errors" role="alert" hidden></p>
   </div>
   <div class="process-panel">
-    <button class="button primary" id="run-file" type="button" disabled>پردازش فایل</button>
-    <button class="button secondary" id="run" type="button" disabled>امتحان نمونهٔ ساختگی</button>
-    <button class="button secondary" id="reset" type="button" disabled>پاک کردن</button>
+    <button class="button primary" id="run-file" type="button" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8Z"/></svg> پردازش فایل</button>
+    <button class="button secondary" id="run" type="button" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg> امتحان نمونهٔ ساختگی</button>
+    <button class="button secondary" id="reset" type="button" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></svg> پاک کردن</button>
   </div>
 </div>
-<div class="status-line"><p id="status" role="status" aria-live="polite" aria-atomic="true">برای شروع یک فایل انتخاب کنید یا نمونه ساختگی را امتحان کنید.</p></div>
+<div class="status-line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><p id="status" role="status" aria-live="polite" aria-atomic="true">برای شروع یک فایل انتخاب کنید یا نمونه ساختگی را امتحان کنید.</p></div>
 <section id="review" aria-labelledby="review-heading" hidden>
 <h2 id="review-heading">بازبینی نتیجه</h2>
 <dl class="summary" aria-label="خلاصه کیفیت داده"><div><dt>ردیف ورودی</dt><dd id="metric-input">—</dd></div><div><dt>پذیرفته</dt><dd id="metric-output">—</dd></div><div><dt>رد شده</dt><dd id="metric-rejected">—</dd></div><div><dt>مقدار نامعتبر</dt><dd id="metric-invalid">—</dd></div><div><dt>تکرار در ردیف</dt><dd id="metric-duplicates">—</dd></div><div><dt>تکرار شمارهٔ انتخابی</dt><dd id="metric-shared">—</dd></div><div><dt>نیازمند بازبینی</dt><dd id="metric-review">—</dd></div></dl>
@@ -64,9 +74,10 @@
 </section>
 </div>
 
-<div class="docs">
+</div>
+<aside class="docs" aria-label="راهنمای مخاطب‌یار">
   <section id="rules">
-    <h2>قواعد پردازش</h2>
+    <h2><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span>قواعد پردازش</h2>
     <details><summary>قالب شماره و روش انتخاب</summary>
       <p>قالب‌های <code>09xxxxxxxxx</code>، <code>9xxxxxxxxx</code>، <code>989…</code>، <code>+989…</code> و <code>00989…</code> پذیرفته می‌شوند. ارقام فارسی و عربی تبدیل می‌شوند. فاصلهٔ معمولی، پرانتز، نقطه و خط تیره مجازند. متن، تلفن ثابت، نشانه‌گذاری نامعتبر، کاراکتر کنترلی و مقدار بیش از ۶۴ کاراکتر رد می‌شوند.</p>
       <p>اولویت انتخاب به‌ترتیب <bdi>MCI</bdi>، <bdi>Irancell</bdi>، <bdi>Rightel</bdi> و <bdi>Other/Unknown</bdi> است. در اولویت مساوی، ترتیب ستون‌ها تعیین‌کننده است. گروه پیش‌شماره تقریبی است و جابه‌جایی اپراتور را تشخیص نمی‌دهد. شماره‌های معتبر با پیش‌شمارهٔ نامشخص پذیرفته می‌شوند.</p>
@@ -80,22 +91,23 @@
     </details>
   </section>
   <section id="how">
-    <h2>راهنمای استفاده</h2>
+    <h2><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-4-3-7-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-2-10 1v15"/></svg></span>راهنمای استفاده</h2>
     <p>فایل مجاز یا نمونهٔ ساختگی را انتخاب کنید. پس از تأیید فایل، «پردازش فایل» را بزنید. پیش از دانلود، ردیف‌های ردشده و علت هشدارها را بررسی کنید.</p>
     <p>خروجی <bdi>UTF-8 BOM</bdi> است و ستون‌های <code>first_name</code>، <code>last_name</code>، <code>selected_phone</code> و <code>mobile_operator</code> را دارد. اگر هیچ ردیفی پذیرفته نشود، فایل فقط سرستون‌ها را دارد. مرورگر به مقادیر شبیه فرمول پیشوند آپاستروف اضافه می‌کند. CLI مقادیر نام را حفظ می‌کند. ستون‌های CSV را در صفحه‌گسترده به‌صورت متن وارد کنید.</p>
   </section>
   <section id="python">
-    <h2>نسخهٔ CLI</h2>
+    <h2><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 6 6 6-6 6m9 0h7"/></svg></span>نسخهٔ CLI</h2>
     <p>ابزار خط فرمان به Python 3.11 یا جدیدتر نیاز دارد و تا ۵۰ مِبی‌بایت و ۱۰۰٬۰۰۰ ردیف را پردازش می‌کند. فایل ورودی حفظ می‌شود. بازنویسی خروجی موجود نیازمند گزینهٔ <code>--overwrite</code> است.</p>
     <a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline#safe-quick-start">راهنمای نصب و اجرای CLI</a>
   </section>
   <section id="privacy">
-    <h2>حریم خصوصی</h2>
+    <h2><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z"/><path d="m8 12 3 3 5-6"/></svg></span>حریم خصوصی</h2>
     <p>پردازش در حافظهٔ تب انجام می‌شود. ارسال فایل، حساب کاربری، تله‌متری و ذخیرهٔ مخاطبان در مرورگر وجود ندارد. پاک کردن، فضای کار را خالی می‌کند. فایل‌های ورودی و دانلودشده را در محل امن نگه دارید.</p>
     <p>قالب معتبر شماره، مالکیت، هویت، فعال بودن خط یا رضایت را تأیید نمی‌کند. این ابزار پیامک ارسال نمی‌کند.</p>
     <a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/SECURITY.md">سیاست امنیتی پروژه</a>
   </section>
-</div>
+</aside>
 </main>
+<footer class="site-footer wrap"><div><strong>مخاطب‌یار</strong> <bdi lang="en">Contact Standard</bdi> <bdi class="version">v0.3.0-rc.1</bdi></div><div class="footer-links"><a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline">GitHub</a><a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/LICENSE">مجوز MIT</a><a href="#privacy">حریم خصوصی</a></div></footer>
 </body>
 </html>
