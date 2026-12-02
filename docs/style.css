@@ -253,3 +253,15 @@ button, input, select, option, textarea, code { font-family: inherit; }
   .process-panel .button { font-size: 14px; }
   #file-help { font-size: 12px; }
 }
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+#main { flex: 1; }
+.site-footer { margin-block-start: auto; }
+.info-section + .info-section { margin-block-start: 1.2rem; }
+.info-section h2, .docs > section h2 { font-size: 18px; font-weight: 600; margin-block: .5rem; }
+.limits-list { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.limits-list div { padding: .5rem .85rem; background: var(--soft); border-radius: 12px; }
+.limits-list dd { margin: 0; font-weight: 500; }
+.docs pre { max-width: 100%; padding: .85rem; overflow: auto; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; text-align: left; }
+.docs pre code { font-family: ui-monospace, Consolas, monospace; }
+.intro .processing-note { margin-block-start: .2rem; font-size: 13px; }

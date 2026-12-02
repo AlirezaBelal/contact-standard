@@ -131,7 +131,22 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   assert.deepEqual(await navLinks.evaluateAll(links=>links.slice(0,5).map(a=>new URL(a.href).pathname.split('/').at(-1))),expectedNav);
   titles.add(await page.title());
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+path+' '+width);
-  assert.equal(await page.locator('#contact-file,script').count(),0,'information page does not load the workbench');
+  assert.equal(await page.locator('#contact-file,script[src="./app.js"]').count(),0,'information page does not load the workbench');
+  assert.deepEqual(await page.locator('script').evaluateAll(scripts=>scripts.map(script=>script.getAttribute('src'))),path==='cli.html'?['./copy.js']:[]);
+  assert.equal(await page.locator('main details').count(),0,'information content is visible without accordion controls');
+  assert(await page.locator('footer').evaluate(footer=>{
+   const bounds=footer.getBoundingClientRect();
+   return getComputedStyle(footer).position!=='fixed'&&bounds.bottom+scrollY>=innerHeight-1;
+  }),'footer reaches the viewport bottom without overlapping content');
+  if(path==='cli.html'){
+   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.qaClipboard=text;}}}));
+   for(const button of await page.locator('[data-copy]').all()){
+    const target=await button.getAttribute('data-copy');
+    await button.click();
+    assert.equal(await page.evaluate(()=>window.qaClipboard),await page.locator('#'+target).textContent());
+    assert.equal(await page.locator('#copy-status').textContent(),'دستورات کپی شدند.');
+   }
+  }
   const skip=page.locator('.skip-link');
   await page.keyboard.press('Tab');
   await skip.focus();

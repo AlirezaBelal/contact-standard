@@ -6,9 +6,9 @@ README = Path(__file__).with_name("README.md").read_text(encoding="utf-8")
 
 setup(
     name="iran-contact-data-pipeline",
-    version="0.3.0rc1",
+    version="1.0.0",
     description=(
-        "CLI pipeline for normalizing Iranian contact data and selecting "
+        "Contact Standard CLI for normalizing Iranian contact data and selecting "
         "a preferred mobile number."
     ),
     long_description=README,

@@ -37,6 +37,7 @@ jobs:
         run: |
           test -f docs/index.html
           test -f docs/app.js
+          test -f docs/copy.js
           test -f docs/style.css
           for page in rules guide cli privacy; do
             test -f "docs/$page.html"
