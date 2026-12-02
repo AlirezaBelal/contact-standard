@@ -1,15 +1,15 @@
 @font-face {
   font-family: Vazirmatn;
-  src: url("./fonts/Vazirmatn-NL-Regular.woff2") format("woff2");
+  src: url("./fonts/Vazirmatn-NL-Variable.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
-  font-display: optional;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 :root {
   color-scheme: light;
   --ink: #19283f;
-  --muted: #4d5d73;
+  --muted: #445672;
   --blue: #243d72;
   --paper: #fff;
   --soft: #f1f4f9;
@@ -18,7 +18,9 @@
   --danger: #a32c35;
   --focus: #a74d0c;
   font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
-  line-height: 1.65;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
   color: var(--ink);
   background: var(--soft);
 }
@@ -222,4 +224,28 @@ body { background: radial-gradient(ellipse at 63% 25%, #e8f0fd, transparent 48%)
   #run-file { grid-column: 1 / -1; }
   .process-panel .button { font-size: .85rem; padding-inline: .45rem; }
   .result-table tbody tr { margin: .45rem; border: 1px solid var(--line); border-radius: 12px; }
+}
+
+.intro h1 { font-size: clamp(32px, 2.5vw, 36px); font-weight: 700; }
+.intro p, .drop-zone p, .docs p, .guide-steps, td, th { font-size: 14px; }
+.docs h2, .drop-zone h2, #review h2 { font-size: 18px; font-weight: 600; }
+.button, select, input, .nav nav a, summary, th { font-weight: 500; }
+button, input, select, option, textarea, code { font-family: inherit; }
+.file-name:empty { display: none; }
+.file-name, #file-help, .tool-hint, .pagination, .status-line p, .site-footer { font-size: 13px; }
+.file-name { max-inline-size: 100%; }
+.docs section { padding: 1rem 1.15rem; }
+.docs h2 { margin-block-end: .45rem; }
+.docs p { margin-block: .35rem .6rem; }
+.guide-steps { margin: .3rem 0 .65rem; padding-inline-start: 1.55em; list-style-type: persian; }
+.guide-steps li + li { margin-block-start: .2rem; }
+.docs .technical-details { border-radius: 12px; margin-block: .55rem; }
+.docs summary { min-height: 2.45rem; font-size: 14px; }
+.card-limits { color: var(--blue); font-weight: 500; }
+.site-footer .footer-links { gap: .5rem 1rem; }
+
+@media (max-width: 34rem) {
+  .intro { grid-template-columns: minmax(0, 1fr) 3.15rem; }
+  .process-panel .button { font-size: 14px; }
+  #file-help { font-size: 12px; }
 }

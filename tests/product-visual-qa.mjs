@@ -27,6 +27,17 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   await page.waitForFunction(()=>window.qaVitals.lcp!==null,{},{timeout:5000});
  }
  const vitals=await page.evaluate(()=>window.qaVitals);
+ const typography=await page.evaluate(async()=>{
+  const faces=await document.fonts.load('700 36px Vazirmatn','آماده‌سازی');
+  const styles=['h1','#rules h2','#status','#run','select','input','th'].map(selector=>{
+   const css=getComputedStyle(document.querySelector(selector));
+   return [css.fontFamily,css.fontWeight];
+  });
+  return {loaded:faces.some(face=>face.status==='loaded'&&face.weight==='100 900'),styles};
+ });
+ assert(typography.loaded,'official variable font loaded');
+ assert(typography.styles.every(([font])=>font.startsWith('Vazirmatn')),'Persian UI font');
+ assert.deepEqual(typography.styles.slice(0,4).map(([,weight])=>weight),['700','600','400','500']);
  const firstInteraction=requests.length;
  assert(await page.locator('#contact-file').evaluate(e=>e.getBoundingClientRect().bottom<innerHeight), 'file picker is above the fold');
  assert(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches && getComputedStyle(document.querySelector('#run')).transitionDuration==='0s'),'reduced motion');

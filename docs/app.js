@@ -164,7 +164,7 @@ if (typeof document !== "undefined") {
     "duplicate-header": "نام یک یا چند ستون تکراری است. برای هر ستون یک نام یکتا بگذارید.",
     "missing-header": "ستون‌های ‎First Name‎، ‎Last Name‎ و ‎Phone 1 - Value‎ باید در سرستون باشند.",
     read: "فایل خوانده نشد. دوباره آن را انتخاب کنید یا نسخهٔ دیگری را امتحان کنید.",
-    encoding: "قالب نویسه‌های فایل معتبر نیست. CSV را با UTF-8 ذخیره کنید و دوباره امتحان کنید."
+    encoding: "کدگذاری فایل معتبر نیست. آن را با قالب UTF-8 ذخیره کنید و دوباره تلاش کنید."
   };
   const PAGE_SIZE = 25;
   let records = null, result = null, page = 0, generation = 0;
@@ -174,13 +174,13 @@ if (typeof document !== "undefined") {
   function clear(keepInput = false) {
     generation++; records = null; result = null; page = 0;
     if (!keepInput) fileInput.value = "";
-    if (!keepInput) $("file-name").textContent = "فایلی انتخاب نشده است";
+    if (!keepInput) $("file-name").textContent = "";
     $("review").hidden = true;
     runFile.disabled = true; exportButton.disabled = true; view.disabled = true; view.value = "all";
     $("file-error").hidden = true; $("file-error").textContent = ""; fileInput.removeAttribute("aria-invalid");
     $("source-rows").replaceChildren(); $("result-rows").replaceChildren();
     for (const id of Object.keys(metricKeys)) $("metric-" + id).textContent = "—";
-    $("empty").hidden = false; $("empty").textContent = "فایل مجاز خود را انتخاب کنید یا نمونه ساختگی را امتحان کنید.";
+    $("empty").hidden = false; $("empty").textContent = "یک فایل مجاز انتخاب کنید یا نمونهٔ ساختگی را آزمایش کنید.";
     $("row-count").textContent = "هنوز داده‌ای پردازش نشده است.";
     $("previous").disabled = true; $("next").disabled = true;
     $("workspace").setAttribute("aria-busy", "false");
@@ -204,7 +204,7 @@ if (typeof document !== "undefined") {
     }
     $("result-table").hidden = shown.length === 0;
     $("source-details").hidden = shown.length === 0;
-    $("empty").hidden = shown.length > 0; $("empty").textContent = "در این فیلتر ردیفی وجود ندارد. فیلتر دیگری انتخاب کنید.";
+    $("empty").hidden = shown.length > 0; $("empty").textContent = "هیچ ردیفی با این فیلتر پیدا نشد. فیلتر دیگری انتخاب کنید.";
     $("row-count").textContent = `${count.format(shown.length)} ردیف در این فیلتر · صفحه ${count.format(page + 1)} از ${count.format(Math.max(1, Math.ceil(shown.length / PAGE_SIZE)))}`;
     $("previous").disabled = page === 0; $("next").disabled = (page + 1) * PAGE_SIZE >= shown.length;
   }
@@ -231,8 +231,8 @@ if (typeof document !== "undefined") {
   async function selectFile(files) {
     const file = files?.[0];
     clear(true);
-    $("file-name").textContent = file?.name || "فایلی انتخاب نشده است";
-    if (!file) { status("فایلی انتخاب نشده است."); return; }
+    $("file-name").textContent = file?.name || "";
+    if (!file) { status("هنوز فایلی انتخاب نشده است."); return; }
     const ticket = generation;
     status("در حال خواندن فایل در همین تب…"); $("workspace").setAttribute("aria-busy", "true");
     try {
@@ -245,8 +245,8 @@ if (typeof document !== "undefined") {
       try { text = new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
       catch { throw new CsvInputError("encoding"); }
       records = parseCsvContacts(text); runFile.disabled = false;
-      $("empty").textContent = "فایل معتبر است. برای نمایش نتیجه، پردازش محلی را شروع کنید.";
-      status(`${count.format(records.length)} ردیف آماده پردازش محلی است. هیچ فایلی آپلود نشده است.`);
+      $("empty").textContent = "فایل معتبر است. برای دیدن نتیجه، «پردازش فایل» را بزنید.";
+      status(`${count.format(records.length)} ردیف برای پردازش آماده است. فایل به سرور ارسال نشده است.`);
     } catch (error) {
       if (ticket !== generation) return;
       records = null; fileInput.setAttribute("aria-invalid", "true");
@@ -276,7 +276,7 @@ if (typeof document !== "undefined") {
     fileInput.value = "";
     selectFile(event.dataTransfer.files);
   });
-  $("run").addEventListener("click", () => { clear(); records = sample; process("نمونه ساختگی پردازش شد. این ردیف‌ها متعلق به افراد واقعی نیستند."); });
+  $("run").addEventListener("click", () => { clear(); records = sample; process("نمونهٔ ساختگی پردازش شد. این ردیف‌ها به افراد واقعی تعلق ندارند."); });
   runFile.addEventListener("click", () => { if (records) process("پردازش محلی کامل شد. خروجی و هشدارها را پیش از دانلود بررسی کنید."); });
   view.addEventListener("change", () => { page = 0; render(); });
   $("previous").addEventListener("click", () => { page--; render(); });
@@ -286,9 +286,9 @@ if (typeof document !== "undefined") {
     const url = URL.createObjectURL(new Blob([buildOutputCsv(result.selected)], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a"); link.href = url; link.download = "normalized-contacts.csv"; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status("دانلود آماده شد. خروجی یک نسخه محلی از داده است؛ آن را در محل امن نگه دارید.");
+    status("خروجی CSV آماده شد. فایل دریافتی را در محل امن نگه دارید.");
   });
-  $("reset").addEventListener("click", () => { clear(); status("فضای کار پاک شد. برای شروع فایل جدیدی انتخاب کنید."); $("reset").focus(); });
+  $("reset").addEventListener("click", () => { clear(); status("فضای کار پاک شد. می‌توانید فایل دیگری انتخاب کنید."); $("reset").focus(); });
   clear();
   for (const control of [fileInput, $("run"), $("reset")]) control.disabled = false;
 }
