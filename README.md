@@ -1,4 +1,4 @@
-# Iranian Contact Data Normalization Pipeline
+# Contact Standard
 
 [![CI](https://github.com/AlirezaBelal/iran-contact-data-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/AlirezaBelal/iran-contact-data-pipeline/actions/workflows/ci.yml)
 
@@ -15,8 +15,9 @@ per accepted contact, and review aggregate data quality. No SMS is sent.
 Choose an authorized UTF-8 CSV (BOM supported), then select the local processing
 button. Review accepted, rejected, and warning-bearing rows. Download all accepted
 records as normalized UTF-8-SIG CSV, or headers only when none are accepted.
-The Persian RTL workbench includes before/after comparison and 25-row pagination.
-The optional sample is fictional; this is a working tool, not a simulation.
+The Persian RTL workbench opens with file selection and an optional fictional
+sample. The desktop table and mobile record layout both expose review reasons,
+source comparison, and 25-row pagination.
 
 - Browser limits: **1 MiB and 1,000 records**. Required columns are listed below.
 - Files are read in this tab. No uploads, accounts, analytics, contact logging, or
@@ -28,8 +29,11 @@ The optional sample is fictional; this is a working tool, not a simulation.
   leading-whitespace formulas. Python preserves names. Import CSV as text.
 - Review flags include rejected rows, invalid values, multiple candidates, repeated
   selected numbers, unnamed accepted records, and unknown prefix groups.
-- Shared numbers across rows are reported, **not merged**. Prefix groups do not
-  prove current carrier, reachability, ownership, or consent.
+- A shared selected number counts once for each occurrence after the first.
+  Every accepted row stays in the output. Sharing a number does not establish
+  that the rows represent the same contact. Prefix groups are heuristic.
+- The Persian typeface is the locally served, Persian-script Vazirmatn 33.003
+  WOFF2 (21,864 bytes) with system fallbacks. [SIL Open Font License](docs/fonts/OFL.txt).
 
 ## Option B — Local Python CLI
 

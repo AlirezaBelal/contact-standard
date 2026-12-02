@@ -35,8 +35,8 @@ test('browser CSV parser supports quoted local records and enforces schema limit
   assert.equal(result.selected[0].phone, '09121234567');
   assert.equal(result.stats.duplicateNumbersWithinRows, 1);
   assert.equal(result.stats.invalidPhoneValues, 1);
-  assert.throws(() => parseCsvContacts('First Name,Last Name\nAli,Sample\n'), /Phone 1 - Value/);
-  assert.throws(() => parseCsvContacts('First Name,Last Name,Phone 1 - Value\n"Ali,Sample,09121234567\n'), /unclosed quoted/);
+  assert.throws(() => parseCsvContacts('First Name,Last Name\nAli,Sample\n'), {code: 'missing-header'});
+  assert.throws(() => parseCsvContacts('First Name,Last Name,Phone 1 - Value\n"Ali,Sample,09121234567\n'), {code: 'quote'});
 });
 
 test('normalized CSV export keeps formula-like names inert', () => {
@@ -64,12 +64,12 @@ test('strict phone boundaries reject trailing line controls and count Unicode ch
 
 test('CSV parser rejects inconsistent widths, duplicate columns and UTF-8 byte overflow', () => {
   const head = 'First Name,Last Name,Phone 1 - Value\n';
-  for (const row of ['A,B','A,B,09120000001,','A,B,09120000001,X']) assert.throws(()=>parseCsvContacts(head+row), /column count/);
+  for (const row of ['A,B','A,B,09120000001,','A,B,09120000001,X']) assert.throws(()=>parseCsvContacts(head+row), {code: 'row-width'});
   assert.equal(parseCsvContacts(head+',,\n').length, 1);
   assert.equal(parseCsvContacts(head+'"",,\n').length, 1);
-  assert.throws(()=>parseCsvContacts('First Name,First Name,Last Name,Phone 1 - Value\nA,B,C,D'), /Duplicate/);
-  assert.throws(()=>parseCsvContacts(head+'ک'.repeat(524288)+',B,09120000001'), /1 MiB/);
-  assert.throws(()=>parseCsvContacts(head+'A,B,09120000001\n'.repeat(1001)), /1,000/);
+  assert.throws(()=>parseCsvContacts('First Name,First Name,Last Name,Phone 1 - Value\nA,B,C,D'), {code: 'duplicate-header'});
+  assert.throws(()=>parseCsvContacts(head+'ک'.repeat(524288)+',B,09120000001'), {code: 'size'});
+  assert.throws(()=>parseCsvContacts(head+'A,B,09120000001\n'.repeat(1001)), {code: 'rows'});
   assert.equal(parseCsvContacts(head+'A,B,09120000001\n'.repeat(1000)).length, 1000);
 });
 

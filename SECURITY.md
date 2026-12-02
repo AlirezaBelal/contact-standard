@@ -67,7 +67,10 @@ and prior runtime storage remain outside that verification.
 `docs/` is the real CSV tool, independent of the historical Static Space. It reads
 selected files in tab memory with a 1 MiB / 1,000-row limit and fatal UTF-8 decoding.
 No dataset upload, accounts, remote processing, contact logging, analytics, or
-persistent contact storage is implemented. A restrictive CSP blocks connections.
+persistent contact storage is implemented. CSP blocks application connections
+and limits scripts, styles, images, and the optional font to the same origin.
+File names and CSV cell values are rendered as text. Validation errors describe
+the input condition without echoing the data.
 All untrusted values are rendered with textContent. Errors omit contact values.
 Reset clears the workspace and invalidates pending reads; memory handling cannot
 guarantee erasure of all browser/OS artifacts. Downloaded CSV files remain local

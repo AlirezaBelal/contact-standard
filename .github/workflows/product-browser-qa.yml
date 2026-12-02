@@ -27,24 +27,24 @@ jobs:
       - name: Chromium seven-width import, export, privacy and visual checks
         run: node tests/product-visual-qa.mjs
       - name: Wait for exact production release
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           node --input-type=module <<'JS'
           import {readFile} from 'node:fs/promises';
-          const paths=['index.html','style.css','app.js'];
-          const expected=await Promise.all(paths.map(p=>readFile('docs/'+p,'utf8')));
+          const paths=['index.html','style.css','app.js','favicon.svg','fonts/Vazirmatn-NL-Regular.woff2','fonts/OFL.txt'];
+          const expected=await Promise.all(paths.map(p=>readFile('docs/'+p)));
           let ready=false;
           for(let attempt=0;attempt<120;attempt++){
             try{
-              const actual=await Promise.all(paths.map(async p=>{const r=await fetch('https://alirezabelal.github.io/iran-contact-data-pipeline/'+p+'?qa='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}));
-              if(actual.every((s,i)=>s.replace(/\r\n/g,'\n').replace(/^\uFEFF/,'')===expected[i].replace(/\r\n/g,'\n').replace(/^\uFEFF/,''))){ready=true;break;}
+              const actual=await Promise.all(paths.map(async p=>{const r=await fetch('https://alirezabelal.github.io/iran-contact-data-pipeline/'+p+'?qa='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return Buffer.from(await r.arrayBuffer());}));
+              if(actual.every((bytes,i)=>bytes.equals(expected[i]))){ready=true;break;}
             }catch{}
             await new Promise(r=>setTimeout(r,10000));
           }
           if(!ready)throw new Error('Production does not match this release');
           JS
       - name: Verify real production tool in Chromium
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           PRODUCT_URL: https://alirezabelal.github.io/iran-contact-data-pipeline/
           QA_OUTPUT: qa-artifacts/production
