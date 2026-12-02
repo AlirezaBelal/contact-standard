@@ -6,6 +6,8 @@ const out=process.env.QA_OUTPUT||'qa-artifacts';await mkdir(out,{recursive:true}
 const url=process.env.PRODUCT_URL||'http://127.0.0.1:8765/';
 const engine=process.env.QA_ENGINE||'chromium';
 const engines={chromium,firefox,webkit};
+// Playwright's WebKit screenshot helper injects inline styles that the product CSP rejects.
+const captureScreenshots=engine!=='webkit';
 const browser=await engines[engine].launch(process.env.QA_CHANNEL?{channel:process.env.QA_CHANNEL}:{});
 const results=[];
 const header='First Name,Last Name,Phone 1 - Value,Phone 2 - Value\r\n';
@@ -55,7 +57,7 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   assert.equal(await critical.count(),4);
   assert(await critical.evaluateAll(cells=>cells.every(cell=>{const r=cell.getBoundingClientRect();return r.width>0 && r.left>=0 && r.right<=innerWidth;})),'mobile review fields clipped');
  }
- await page.screenshot({path:out+'/product-'+width+'.png',fullPage:true});
+ if(captureScreenshots)await page.screenshot({path:out+'/product-'+width+'.png',fullPage:true});
  const table=page.locator('.scroll').first();if(await table.evaluate(e=>e.scrollWidth>e.clientWidth)){await table.focus();const before=await table.evaluate(e=>e.scrollLeft);await page.keyboard.down('ArrowLeft');await page.waitForTimeout(350);await page.keyboard.up('ArrowLeft');await page.waitForTimeout(150);assert(await table.evaluate((e,b)=>e.scrollLeft!==b,before),'RTL keyboard table scroll');}
  const a11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();await writeFile(out+'/product-'+width+'-accessibility.json',JSON.stringify(a11y,null,2));assert.deepEqual(a11y.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],'axe violations');
  // Errors never include file content. Test encoding, malformed CSV, limits, and recovery.
@@ -72,7 +74,8 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
  await page.evaluate(()=>{const original=File.prototype.arrayBuffer;File.prototype.arrayBuffer=function(){return new Promise(resolve=>setTimeout(()=>original.call(this).then(resolve),150));};});
  await page.locator('#contact-file').setInputFiles({name:'fictional-race.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});await page.locator('#reset').click();await page.waitForTimeout(250);assert(await page.locator('#run-file').isDisabled());assert.equal(await page.locator('#result-rows tr').count(),0);assert.equal(await page.locator('#contact-file').inputValue(),'');
  if(width===375||width===1440){
-  await page.locator('#run').click();await page.locator('.scroll').evaluateAll(xs=>xs.forEach(x=>x.scrollLeft=0));await page.locator('#workspace').screenshot({path:out+'/workbench-'+width+'.png'});
+  await page.locator('#run').click();await page.locator('.scroll').evaluateAll(xs=>xs.forEach(x=>x.scrollLeft=0));
+  if(captureScreenshots)await page.locator('#workspace').screenshot({path:out+'/workbench-'+width+'.png'});
   // 1,000-row input is paginated, not rendered as an unbounded DOM.
   await page.locator('#contact-file').setInputFiles({name:'fictional-boundary.csv',mimeType:'text/csv',buffer:Buffer.from(header+'Synthetic,Boundary,09120000001,\r\n'.repeat(1000))});await page.waitForFunction(()=>!document.querySelector('#run-file').disabled);await page.locator('#run-file').click();assert.equal(await page.locator('#result-rows tr').count(),25);await page.locator('#next').click();assert.match(await page.locator('#row-count').textContent(),/۲/);
  }
