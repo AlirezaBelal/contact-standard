@@ -47,7 +47,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {readFile} from 'node:fs/promises';
-          const paths=['index.html','style.css','app.js','favicon.svg','fonts/Vazirmatn-Variable.woff2','fonts/OFL.txt'];
+          const paths=['index.html','rules.html','guide.html','cli.html','privacy.html','style.css','app.js','favicon.svg','fonts/Vazirmatn-Variable.woff2','fonts/OFL.txt'];
           const expected=await Promise.all(paths.map(p=>readFile('docs/'+p)));
           let ready=false;
           for(let attempt=0;attempt<120;attempt++){

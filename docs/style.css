@@ -149,11 +149,16 @@ body { background: radial-gradient(ellipse at 63% 25%, #e8f0fd, transparent 48%)
 .nav nav { gap: .15rem 1.45rem; }
 .nav nav a { text-decoration: none; padding-inline: .2rem; }
 .nav nav a:hover { text-decoration: underline; }
-.nav-tool { box-shadow: inset 0 -2px var(--accent); font-weight: 700; }
+.nav a[aria-current="page"] { box-shadow: inset 0 -2px var(--accent); font-weight: 700; }
 .brand { gap: .75rem; line-height: 1.2; }
 .brand strong { display: block; font-size: 1.25rem; }
 .brand small { display: block; font-size: .79rem; margin-block-start: .22rem; }
-#main { display: grid; grid-template-columns: minmax(0, 2.08fr) minmax(16rem, 1fr); gap: 1.5rem; align-items: start; padding-block: 2rem 1.5rem; }
+#main { padding-block: 2rem 1.5rem; }
+.tool-page { max-width: 80rem; }
+.info-page { max-width: 58rem; }
+.info-heading { display: flex; align-items: flex-start; gap: .9rem; margin-block-end: 1.25rem; }
+.info-heading h1 { font-size: clamp(32px, 2.5vw, 36px); font-weight: 700; }
+.info-heading p { max-width: 65ch; margin-block-start: .4rem; }
 .workspace-column, .docs { min-width: 0; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 24%, 14rem); align-items: center; gap: 1rem; min-height: 13.75rem; padding: 1rem .75rem 1.5rem; }
 .intro h1 { font-size: clamp(1.7rem, 3.3vw, 3.4rem); font-weight: 800; letter-spacing: -.025em; }
@@ -206,12 +211,11 @@ body { background: radial-gradient(ellipse at 63% 25%, #e8f0fd, transparent 48%)
 .version { display: inline-block; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 12px; margin-inline-start: .3rem; }
 
 @media (max-width: 55rem) {
-  #main { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block-start: 1rem; }
+  #main { padding-block-start: 1rem; }
   .intro { min-height: 0; padding: .4rem .15rem .9rem; }
   .nav { padding-inline: .8rem; }
   .nav nav { gap: 0 .65rem; }
   .nav nav a { font-size: .81rem; }
-  .docs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 }
 @media (max-width: 34rem) {
   .intro { grid-template-columns: minmax(0, 1fr) 4rem; gap: .45rem; }
@@ -239,7 +243,7 @@ button, input, select, option, textarea, code { font-family: inherit; }
 .docs p { margin-block: .35rem .6rem; }
 .guide-steps { margin: .3rem 0 .65rem; padding-inline-start: 1.55em; list-style-type: persian; }
 .guide-steps li + li { margin-block-start: .2rem; }
-.docs .technical-details { border-radius: 12px; margin-block: .55rem; }
+.docs details.technical-details { border-radius: 12px; margin-block: .55rem; }
 .docs summary { min-height: 2.45rem; font-size: 14px; }
 .card-limits { color: var(--blue); font-weight: 500; }
 .site-footer .footer-links { gap: .5rem 1rem; }

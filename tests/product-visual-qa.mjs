@@ -29,7 +29,7 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
  const vitals=await page.evaluate(()=>window.qaVitals);
  const typography=await page.evaluate(async()=>{
   const faces=await document.fonts.load('700 36px Vazirmatn','آماده‌سازی');
-  const styles=['h1','#rules h2','#status','#run','select','input','th'].map(selector=>{
+  const styles=['h1','#review h2','#status','#run','select','input','th'].map(selector=>{
    const css=getComputedStyle(document.querySelector(selector));
    return [css.fontFamily,css.fontWeight];
   });
@@ -112,5 +112,37 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
  const external=requests.filter(u=>/^https?:/.test(u)&&new URL(u).origin!==new URL(url).origin);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
  const interactionRequests=requests.slice(firstInteraction).filter(u=>/^https?:/.test(u) && !u.endsWith('/favicon.svg'));
  assert.deepEqual(interactionRequests,[],'no requests during CSV workflow');
- results.push({width,url,engine,vitals,interactionRequests,overflow:'passed',importExport:'passed',resetRace:'passed',accessibilityViolations:a11y.violations.length,unexpectedRequests:external,browserErrors:errors,hero:await page.locator('h1').evaluate(e=>getComputedStyle(e).fontSize)});await context.close();
+ const pages=['rules.html','guide.html','cli.html','privacy.html'];
+ const titles=new Set([await page.title()]);
+ const navLinks=page.getByRole('navigation').locator('a');
+ const expectedNav=['index.html',...pages];
+ assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('href'),'#workspace');
+ assert.equal(await page.locator('aside.docs').count(),0,'workbench has no guide sidebar');
+ for(const [index,path] of pages.entries()){
+  const destination=new URL(path,url).href;
+  const direct=await page.goto(destination);
+  assert(direct?.ok(),'direct URL '+path);
+  const refreshed=await page.reload();
+  assert(refreshed?.ok(),'refresh '+path);
+  assert.equal(await page.getByRole('heading',{level:1}).count(),1);
+  assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+  assert.equal(await page.locator('nav [aria-current="page"]').count(),1);
+  assert.equal(await navLinks.nth(index+1).getAttribute('aria-current'),'page');
+  assert.deepEqual(await navLinks.evaluateAll(links=>links.slice(0,5).map(a=>new URL(a.href).pathname.split('/').at(-1))),expectedNav);
+  titles.add(await page.title());
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+path+' '+width);
+  assert.equal(await page.locator('#contact-file,script').count(),0,'information page does not load the workbench');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
+  const pageA11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  assert.deepEqual(pageA11y.violations.map(v=>v.id),[],path+' axe violations');
+  if(captureScreenshots&&(width===375||width===1440))await page.screenshot({path:out+'/'+path.replace('.html','')+'-'+width+'.png',fullPage:true});
+  await navLinks.first().click();
+  assert.equal(new URL(page.url()).hash,'#workspace');
+  assert(await page.locator('#contact-file').isVisible());
+ }
+ assert.equal(titles.size,5,'unique tab titles');
+ assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+ assert.deepEqual(requests.filter(u=>/^https?:/.test(u)&&new URL(u).origin!==new URL(url).origin),[]);
+ results.push({width,url,engine,vitals,interactionRequests,informationPages:pages,overflow:'passed',importExport:'passed',resetRace:'passed',accessibilityViolations:a11y.violations.length,unexpectedRequests:external,browserErrors:errors,hero:await page.locator('h1').evaluate(e=>getComputedStyle(e).fontSize)});await context.close();
 }}finally{await writeFile(out+'/results.json',JSON.stringify(results,null,2));await browser.close();}
