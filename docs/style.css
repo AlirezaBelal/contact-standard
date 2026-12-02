@@ -257,6 +257,8 @@ button, input, select, option, textarea, code { font-family: inherit; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 #main { flex: 1; }
 .site-footer { margin-block-start: auto; }
+.info-page .docs { grid-template-columns: minmax(0, 1fr); }
+.info-page .docs section { min-inline-size: 0; }
 .info-section + .info-section { margin-block-start: 1.2rem; }
 .info-section h2, .docs > section h2 { font-size: 18px; font-weight: 600; margin-block: .5rem; }
 .limits-list { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
