@@ -47,7 +47,7 @@ async function measure(variant, url, run, trace = false) {
     const fontBefore = await page.evaluate(() => document.fonts.status);
     await page.locator('#run').click();
     await page.locator('#result-rows tr').first().waitFor();
-    await page.waitForFunction(() => window.interactionTimings.events.some(entry => entry.target === 'run'));
+    await page.waitForFunction(() => window.interactionTimings.events.some(entry => entry.target === 'run' && entry.id > 0));
     // Let the interaction's remaining event entries reach the observer.
     await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
     const timing = await page.evaluate(() => ({
@@ -55,7 +55,8 @@ async function measure(variant, url, run, trace = false) {
       navigation: performance.getEntriesByType('navigation')[0]?.toJSON(),
       resources: performance.getEntriesByType('resource').map(entry => entry.toJSON()),
     }));
-    const duration = Math.max(...timing.events.filter(entry => entry.target === 'run').map(entry => entry.duration));
+    const interaction = timing.events.filter(entry => entry.target === 'run' && entry.id > 0);
+    const duration = Math.max(...interaction.map(entry => entry.duration));
     assert(Number.isFinite(duration), 'Sample button produced no Event Timing record');
     if (trace) await context.tracing.stop({path: join(out, variant + '-interaction-trace.zip')});
     return {variant, run, trace, fontBefore, duration, ...timing};
