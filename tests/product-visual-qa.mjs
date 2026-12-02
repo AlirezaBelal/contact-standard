@@ -112,7 +112,7 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
  const external=requests.filter(u=>/^https?:/.test(u)&&new URL(u).origin!==new URL(url).origin);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
  const interactionRequests=requests.slice(firstInteraction).filter(u=>/^https?:/.test(u) && !u.endsWith('/favicon.svg'));
  assert.deepEqual(interactionRequests,[],'no requests during CSV workflow');
- const pages=['rules.html','guide.html','cli.html','privacy.html'];
+ const pages=['rules.html','guide.html','cli.html','privacy.html','about.html'];
  const titles=new Set([await page.title()]);
  const navLinks=page.getByRole('navigation').locator('a');
  const expectedNav=['index.html',...pages];
@@ -128,7 +128,18 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
   assert.equal(await page.locator('nav [aria-current="page"]').count(),1);
   assert.equal(await navLinks.nth(index+1).getAttribute('aria-current'),'page');
-  assert.deepEqual(await navLinks.evaluateAll(links=>links.slice(0,5).map(a=>new URL(a.href).pathname.split('/').at(-1))),expectedNav);
+  assert.deepEqual(await navLinks.evaluateAll(links=>links.slice(0,-1).map(a=>new URL(a.href).pathname.split('/').at(-1))),expectedNav);
+  assert.equal(await navLinks.last().getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline');
+  assert.equal(await page.locator('footer a[href="./about.html"]').count(),1);
+  assert(await page.locator('main .button').evaluateAll(controls=>controls.every(control=>control.getBoundingClientRect().height>=44)));
+  if(path==='privacy.html'){
+   assert.equal(await page.locator('.info-section a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/SECURITY.md');
+  }
+  if(path==='about.html'){
+   assert.equal(await page.title(),'درباره ما | مخاطب‌یار');
+   assert.equal(await page.locator('main a.button.primary').getAttribute('href'),'https://alirezabelal.github.io/');
+   assert.equal(await page.locator('main a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline');
+  }
   titles.add(await page.title());
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+path+' '+width);
   assert.equal(await page.locator('#contact-file,script[src="./app.js"]').count(),0,'information page does not load the workbench');
@@ -158,9 +169,9 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   if(captureScreenshots&&(width===375||width===1440))await page.screenshot({path:out+'/'+path.replace('.html','')+'-'+width+'.png',fullPage:true});
   await navLinks.first().click();
   assert.equal(new URL(page.url()).hash,'#workspace');
-  assert(await page.locator('#contact-file').isVisible());
+  await page.locator('#contact-file').waitFor({state:'visible'});
  }
- assert.equal(titles.size,5,'unique tab titles');
+ assert.equal(titles.size,expectedNav.length,'unique tab titles');
  assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
  assert.deepEqual(requests.filter(u=>/^https?:/.test(u)&&new URL(u).origin!==new URL(url).origin),[]);
  results.push({width,url,engine,vitals,interactionRequests,informationPages:pages,overflow:'passed',importExport:'passed',resetRace:'passed',accessibilityViolations:a11y.violations.length,unexpectedRequests:external,browserErrors:errors,hero:await page.locator('h1').evaluate(e=>getComputedStyle(e).fontSize)});await context.close();

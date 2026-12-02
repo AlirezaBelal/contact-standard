@@ -9,6 +9,8 @@ Contact Standard normalizes Iranian mobile numbers in contact CSV files. Use the
 
 [Open the web workbench](https://alirezabelal.github.io/iran-contact-data-pipeline/) · [راهنمای فارسی](README.fa.md) · [Technical reference](DEVELOPMENT.md)
 
+[About Contact Standard](https://alirezabelal.github.io/iran-contact-data-pipeline/about.html) · [Creator’s website](https://alirezabelal.github.io/)
+
 ![Contact Standard browser workbench with synthetic review results](media/workbench.png)
 
 ## Browser quick start

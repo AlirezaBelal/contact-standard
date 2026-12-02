@@ -127,7 +127,7 @@ MIT licensed; no CRM, telecom lookup, consent verification or messaging service 
 
 ## Browser implementation and verification
 
-The standalone website and workbench live in `docs/`; Pages publishes only that
+The standalone website and workbench live in `docs/`, including the product and creator information in [About](docs/about.html); Pages publishes only that
 folder. JavaScript has no runtime dependencies. The Python CLI remains separately
 supported with its existing atomic output and strict validation contract.
 

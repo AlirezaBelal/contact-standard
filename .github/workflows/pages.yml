@@ -39,7 +39,7 @@ jobs:
           test -f docs/app.js
           test -f docs/copy.js
           test -f docs/style.css
-          for page in rules guide cli privacy; do
+          for page in rules guide cli privacy about; do
             test -f "docs/$page.html"
             grep -q "connect-src 'none'" "docs/$page.html"
           done
