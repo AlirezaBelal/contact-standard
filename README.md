@@ -32,8 +32,8 @@ source comparison, and 25-row pagination.
 - A shared selected number counts once for each occurrence after the first.
   Every accepted row stays in the output. Sharing a number does not establish
   that the rows represent the same contact. Prefix groups are heuristic.
-- The Persian typeface is the locally served, Persian-script variable Vazirmatn 33.003
-  WOFF2 (47,972 bytes) with system fallbacks. [SIL Open Font License](docs/fonts/OFL.txt).
+- The Persian typeface is the locally served, variable Vazirmatn 33.003
+  WOFF2 (111,152 bytes) with system fallbacks. [SIL Open Font License](docs/fonts/OFL.txt).
 
 ## Option B — Local Python CLI
 

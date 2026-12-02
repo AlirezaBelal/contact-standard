@@ -56,5 +56,5 @@ when the browser exposes those entries and verifies seven CSS viewport widths.
 Use fresh browser contexts and the same server and network profile to compare
 revisions. Keep local measurements and production navigation traces distinct
 because origin response time and connection behavior affect production LCP.
-The locally hosted Persian-script variable Vazirmatn WOFF2 is 47,972 bytes and uses
+The locally hosted variable Vazirmatn WOFF2 is 111,152 bytes and uses
 `font-display: swap`.
