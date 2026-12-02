@@ -124,7 +124,7 @@ summary { min-height: 2.75rem; align-content: center; font-weight: 700; color: v
   .result-table td:nth-child(5) { grid-area: 1 / 3; }
   .result-table td:nth-child(6) { grid-column: 2 / -1; }
   .scroll th, .scroll td { padding: .45rem; }
-  .scroll th:first-child { min-width: 2.75rem; }
+  .scroll th:first-child { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
