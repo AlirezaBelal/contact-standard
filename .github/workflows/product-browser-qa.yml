@@ -11,23 +11,30 @@ jobs:
   chromium:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    name: ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
       - name: Install isolated QA tooling
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1 @axe-core/playwright@4.10.2
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps "$QA_ENGINE"
       - name: Serve product and real CSV tool
         run: python3 -m http.server 8765 --directory docs > /tmp/contact-site.log 2>&1 &
-      - name: Chromium seven-width import, export, privacy and visual checks
+      - name: Seven-width import, export, privacy and visual checks
         run: node tests/product-visual-qa.mjs
       - name: Wait for exact production release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: matrix.engine == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           node --input-type=module <<'JS'
           import {readFile} from 'node:fs/promises';
@@ -44,15 +51,15 @@ jobs:
           if(!ready)throw new Error('Production does not match this release');
           JS
       - name: Verify real production tool in Chromium
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: matrix.engine == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           PRODUCT_URL: https://alirezabelal.github.io/iran-contact-data-pipeline/
           QA_OUTPUT: qa-artifacts/production
         run: node tests/product-visual-qa.mjs
       - name: Save synthetic-only evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: contact-browser-qa-${{ github.run_attempt }}
+          name: contact-browser-qa-${{ matrix.engine }}-${{ github.run_attempt }}
           path: qa-artifacts/
           retention-days: 14

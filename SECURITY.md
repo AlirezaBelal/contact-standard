@@ -83,3 +83,7 @@ CSV as untrusted and import columns as text; spreadsheet behavior varies.
 Browser and Python core normalization/selection rules use synthetic parity tests.
 Their input limits and parser implementation details differ as documented in the
 README. Neither implementation verifies consent or current carrier. No SMS is sent.
+
+The CLI requires Python 3.11 or newer. CI audits the installed runtime and
+build dependency graph in an isolated environment on each tested Python
+version. Review the per-version audit artifacts before release.

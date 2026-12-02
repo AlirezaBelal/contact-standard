@@ -2,6 +2,10 @@
 
 ## 0.3.0-rc.1 (proposed)
 
+- Compatibility change: the CLI now requires Python 3.11 or newer. Python 3.12 is the reference build and quality environment.
+- Audit resolved runtime and build dependencies across the supported Python matrix.
+- Consolidate the Pages, artifact, Node and Python Action upgrades using immutable pins.
+
 - Put file selection and the synthetic sample at the top of the Persian RTL workbench.
 - Show record status and reasons in a responsive review layout with local export.
 - Translate validation messages and clarify shared-number counting and empty results.

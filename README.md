@@ -39,7 +39,7 @@ source comparison, and 25-row pagination.
 
 ## Safe quick start
 
-Python 3.9â€“3.14 is checked in CI. Use only the bundled synthetic fixture to try it:
+Python 3.11-3.14 is checked in CI. Use only the bundled synthetic fixture to try it:
 
 ```bash
 git clone https://github.com/AlirezaBelal/iran-contact-data-pipeline.git
@@ -190,12 +190,11 @@ python -m build
 python -m twine check dist/*
 ```
 
-Build dependencies also use Python-version markers: Python 3.9 resolves the
-compatible `setuptools>=68,<83` range, while Python 3.10+ uses
-`setuptools>=84.2.1`. Do not replace both branches with a single new
-minimum without first confirming the entire Python support matrix.
+The CLI requires Python 3.11 or newer. The test matrix covers Python 3.11–3.14.
+Python 3.12 is the reference for build and quality tooling.
+The build backend requires `setuptools>=84.2.1` across supported versions.
 
-All tests run on Python 3.9â€“3.14 without Gradio. Full coverage includes the core
+All tests run on Python 3.11-3.14 without Gradio. Full coverage includes the core
 and generator using `--source=src,scripts`. CI checks committed HTML against fresh
 core output, Ruff correctness, dataset hygiene, runtime/build dependency advisories,
 wheel/sdist validity and an independently installed wheel. No CI job publishes or
