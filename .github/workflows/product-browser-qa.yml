@@ -33,6 +33,15 @@ jobs:
         run: python3 -m http.server 8765 --directory docs > /tmp/contact-site.log 2>&1 &
       - name: Seven-width import, export, privacy and visual checks
         run: node tests/product-visual-qa.mjs
+      - name: Compare cold sample interaction at 375 CSS pixels
+        if: matrix.engine == 'chromium' && github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin 9a4cc79822e75983a7cbb3cfacdf52eac24229f0
+          before="$RUNNER_TEMP/contact-before"
+          mkdir -p "$before"
+          git archive FETCH_HEAD docs | tar -x -C "$before"
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory "$before/docs" > /tmp/contact-before.log 2>&1 &
+          node tests/cold-interaction-qa.mjs http://127.0.0.1:8767/ http://127.0.0.1:8765/
       - name: Wait for exact production release
         if: matrix.engine == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
