@@ -1,6 +1,6 @@
 # Contact Standard v1.0.0 — مخاطب‌یار
 
-Draft notes for the first stable release. The owner approved the visual design. Functional acceptance and release authorization are pending.
+The first stable release of Contact Standard.
 
 - Persian RTL workbench with local drag-and-drop, validation, review reasons, filtering and CSV export.
 - Six pages covering the workbench, rules, guide, CLI, privacy, and About. The CLI page offers copyable commands. About introduces the product and creator and links to the source and MIT license.

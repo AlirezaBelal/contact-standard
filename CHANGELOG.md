@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0
 
 - Compatibility change: the CLI now requires Python 3.11 or newer. Python 3.12 is the reference build and quality environment.
 - Audit resolved runtime and build dependencies across the supported Python matrix.
