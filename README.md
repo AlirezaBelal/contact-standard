@@ -1,17 +1,17 @@
 # <img src="docs/favicon.svg" width="32" height="32" alt=""> Contact Standard · مخاطب‌یار
 
-[![CI](https://github.com/AlirezaBelal/iran-contact-data-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/AlirezaBelal/iran-contact-data-pipeline/actions/workflows/ci.yml)
+[![CI](https://github.com/AlirezaBelal/contact-standard/actions/workflows/ci.yml/badge.svg)](https://github.com/AlirezaBelal/contact-standard/actions/workflows/ci.yml)
 [![Package source version](https://img.shields.io/badge/package%20source-1.0.0-blue)](setup.py)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](setup.py)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Contact Standard normalizes Iranian mobile numbers in contact CSV files. Use the Persian RTL workbench in your browser or the local Python CLI. The workbench lets you inspect rejected rows and warnings before exporting the accepted records.
 
-[Open the web workbench](https://alirezabelal.github.io/iran-contact-data-pipeline/) · [راهنمای فارسی](README.fa.md) · [Technical reference](DEVELOPMENT.md)
+[Open the web workbench](https://alirezabelal.github.io/contact-standard/) · [راهنمای فارسی](README.fa.md) · [Technical reference](DEVELOPMENT.md)
 
-[About Contact Standard](https://alirezabelal.github.io/iran-contact-data-pipeline/about.html) · [Creator’s website](https://alirezabelal.github.io/)
+[About Contact Standard](https://alirezabelal.github.io/contact-standard/about.html) · [Creator’s website](https://alirezabelal.github.io/)
 
-The site also provides a [user guide](https://alirezabelal.github.io/iran-contact-data-pipeline/guide.html) and a [reference for processing rules and review warnings](https://alirezabelal.github.io/iran-contact-data-pipeline/rules.html).
+The site also provides a [user guide](https://alirezabelal.github.io/contact-standard/guide.html) and a [reference for processing rules and review warnings](https://alirezabelal.github.io/contact-standard/rules.html).
 
 ![Contact Standard browser workbench with synthetic review results](media/workbench.png)
 

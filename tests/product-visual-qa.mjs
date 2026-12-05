@@ -131,7 +131,7 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   assert.equal(await page.locator('nav [aria-current="page"]').count(),1);
   assert.equal(await navLinks.nth(index+1).getAttribute('aria-current'),'page');
   assert.deepEqual(await navLinks.evaluateAll(links=>links.slice(0,-1).map(a=>new URL(a.href).pathname.split('/').at(-1))),expectedNav);
-  assert.equal(await navLinks.last().getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline');
+  assert.equal(await navLinks.last().getAttribute('href'),'https://github.com/AlirezaBelal/contact-standard');
   assert.equal(await page.locator('footer a[href="./about.html"]').count(),1);
   assert.equal(await page.getByText('v1.0.0',{exact:true}).count(),0);
   assert.equal(await page.getByText('1.0.0',{exact:true}).count(),0);
@@ -143,12 +143,12 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   }
   assert(await page.locator('main .button').evaluateAll(controls=>controls.every(control=>control.getBoundingClientRect().height>=44)));
   if(path==='privacy.html'){
-   assert.equal(await page.locator('.info-section a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/SECURITY.md');
+   assert.equal(await page.locator('.info-section a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/contact-standard/blob/master/SECURITY.md');
   }
   if(path==='about.html'){
    assert.equal(await page.title(),'درباره ما | مخاطب‌یار');
    assert.equal(await page.locator('main a.button.primary').getAttribute('href'),'https://alirezabelal.github.io/');
-   assert.equal(await page.locator('main a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/iran-contact-data-pipeline');
+   assert.equal(await page.locator('main a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/contact-standard');
   }
   titles.add(await page.title());
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+path+' '+width);

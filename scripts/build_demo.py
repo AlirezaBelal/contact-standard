@@ -143,8 +143,8 @@ footer{font-size:.9rem;color:#50655e;margin-top:28px}@media(max-width:600px){mai
 <li>Duplicate numbers within a row are suppressed. Different contacts sharing a number remain separate rows.</li>
 </ul></section><section><h2>Process authorized data locally</h2>
 <p>The CLI is the product. Keep private inputs, outputs and backups on a secured local system.</p>
-<p><a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline#safe-quick-start">Read the local CLI quick start</a>
- · <a href="https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/SECURITY.md">Security guidance</a></p>
+<p><a href="https://github.com/AlirezaBelal/contact-standard#safe-quick-start">Read the local CLI quick start</a>
+ · <a href="https://github.com/AlirezaBelal/contact-standard/blob/master/SECURITY.md">Security guidance</a></p>
 </section><footer>Static HTML and CSS only. Regenerate with <code>python scripts/build_demo.py</code>; CI checks this file against the authoritative core.</footer>
 </main></body></html>
 """

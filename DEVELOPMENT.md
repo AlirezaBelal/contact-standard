@@ -91,7 +91,7 @@ subsequent runs still require separate owner approval.
 
 The approved publication on 2026-10-24 deployed Static HTML to the Space and
 removed `app.py` and `requirements.txt` from the current remote file tree.
-[Publication workflow](https://github.com/AlirezaBelal/iran-contact-data-pipeline/actions/runs/40119605303)
+[Publication workflow](https://github.com/AlirezaBelal/contact-standard/actions/runs/40119605303)
 and [Hugging Face commit](https://huggingface.co/spaces/AlirezaBelal/iran-contact-data-pipeline/commit/067d1453b9d042c0a6873eb052524740956694cf)
 record that release. Current-tree removal does **not** establish deletion of earlier
 Git revisions, hosting caches, runtime files or access logs. The owner must assess
