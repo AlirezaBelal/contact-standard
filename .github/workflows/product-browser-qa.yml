@@ -36,7 +36,9 @@ jobs:
       - name: Compare cold sample interaction at 375 CSS pixels
         if: matrix.engine == 'chromium' && github.event_name == 'pull_request'
         run: |
-          git fetch --depth=1 origin 9a4cc79822e75983a7cbb3cfacdf52eac24229f0
+          # This commit contains the original baseline docs after the privacy rewrite.
+          git fetch --depth=1 origin 7aa529ffe8e57972282dff6e92d55568e64e0baa
+          test "$(git rev-parse FETCH_HEAD:docs)" = 6c9d37103fb6bdfede9b19a3b70291426ae34b51
           before="$RUNNER_TEMP/contact-before"
           mkdir -p "$before"
           git archive FETCH_HEAD docs | tar -x -C "$before"
