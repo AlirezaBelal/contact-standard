@@ -32,7 +32,7 @@ replaced the current Gradio source with this Static Space. The current remote
 tree no longer includes `app.py` or `requirements.txt`; historical revisions,
 hosting caches and logs are not verified as erased by publication or GitHub CI.
 
-[Local CLI quick start](https://github.com/AlirezaBelal/iran-contact-data-pipeline#safe-quick-start)
+[Local CLI quick start](https://github.com/AlirezaBelal/contact-standard#safe-quick-start)
 
 ## Approved publication cleanup and verification
 

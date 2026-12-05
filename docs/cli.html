@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="برای پردازش فایل‌های بزرگ‌تر، از ابزار خط فرمان با Python 3.11 یا جدیدتر استفاده کنید.">
+  <meta name="theme-color" content="#233E78">
+  <link rel="canonical" href="https://alirezabelal.github.io/contact-standard/cli.html">
+  <title>ابزار خط فرمان | مخاطب‌یار · Contact Standard</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css"><script src="./copy.js" defer></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<header class="site-header">
+  <div class="nav wrap">
+    <a class="brand" href="./index.html"><img src="./favicon.svg" alt="" width="42" height="42"><span><strong>مخاطب‌یار</strong><span class="brand-divider"> | </span><bdi lang="en" translate="no">Contact Standard</bdi></span></a>
+    <nav aria-label="ناوبری اصلی">
+      <a href="./index.html#workspace">ابزار پردازش</a>
+      <a href="./rules.html">قواعد پردازش</a>
+      <a href="./guide.html">راهنمای استفاده</a>
+      <a href="./cli.html" aria-current="page">ابزار خط فرمان</a>
+      <a href="./privacy.html">حریم خصوصی</a>
+      <a href="./about.html">درباره ما</a>
+      <a href="https://github.com/AlirezaBelal/contact-standard" lang="en" translate="no">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap info-page" tabindex="-1">
+  <div class="info-heading"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 6 6 6-6 6m9 0h7"/></svg></span><div><h1>ابزار خط فرمان</h1><p>برای پردازش فایل‌های بزرگ‌تر، از ابزار خط فرمان با <bdi>Python 3.11</bdi> یا جدیدتر استفاده کنید.</p></div></div>
+  <div class="info-layout">
+  <div class="docs info-primary">
+    <section aria-label="ابزار خط فرمان">
+        <p class="card-limits">حداکثر <bdi dir="ltr">۵۰ MiB</bdi> و ۱۰۰٬۰۰۰ ردیف</p>
+    <section class="info-section"><section class="info-section"><h2>نصب و اجرا در Linux و macOS</h2><button class="button secondary copy-command" type="button" data-copy="commands-posix" aria-label="کپی دستورات Linux و macOS">کپی دستورات</button><pre id="commands-posix" dir="ltr" tabindex="0" aria-label="دستورات Linux و macOS"><code>git clone https://github.com/AlirezaBelal/contact-standard.git
+cd contact-standard
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+contact-cleaner examples/contacts.example.csv outputs/cleaned.csv</code></pre></section><section class="info-section"><h2>نصب و اجرا در Windows PowerShell</h2><button class="button secondary copy-command" type="button" data-copy="commands-windows" aria-label="کپی دستورات Windows PowerShell">کپی دستورات</button><pre id="commands-windows" dir="ltr" tabindex="0" aria-label="دستورات Windows PowerShell"><code>git clone https://github.com/AlirezaBelal/contact-standard.git
+cd contact-standard
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install .
+contact-cleaner examples/contacts.example.csv outputs/cleaned.csv</code></pre></section><p id="copy-status" role="status" aria-live="polite"></p><h2>نمونهٔ خلاصهٔ فایل ساختگی</h2><pre dir="ltr" tabindex="0" aria-label="نمونهٔ خلاصهٔ خروجی"><code>Cleaned contacts saved.
+Input rows: 6
+Output rows with a valid mobile number: 5
+Rows without a valid mobile number: 1</code></pre><h2>حفظ فایل ورودی و خروجی</h2>
+      <p>فایل ورودی حفظ می‌شود. بازنویسی خروجی موجود به گزینهٔ <code>--overwrite</code> نیاز دارد.</p>
+    </section>
+    <div class="info-actions"><a class="button secondary" href="https://github.com/AlirezaBelal/contact-standard#safe-quick-start">راهنمای نصب و اجرا</a></div>
+      </section>
+  </div>
+  <aside class="docs info-complement" aria-label="پیوندها و راهنمای مرتبط"><section><h2>چه زمانی از خط فرمان استفاده کنید؟</h2><p>برای فایل‌هایی که از ظرفیت ابزار مرورگر بزرگ‌ترند، از دستورات نصب و اجرای این صفحه استفاده کنید.</p><div class="info-actions"><a class="button secondary" href="./index.html#workspace">بازگشت به ابزار پردازش</a></div></section></aside>
+  </div>
+</main>
+<footer class="site-footer wrap">
+  <a class="brand footer-brand" href="./index.html"><img src="./favicon.svg" alt="" width="32" height="32"><span><strong>مخاطب‌یار</strong><span class="brand-divider"> | </span><bdi lang="en" translate="no">Contact Standard</bdi></span></a>
+  <div class="footer-links">
+    <a href="./about.html">درباره ما</a>
+    <a href="./privacy.html">حریم خصوصی</a>
+    <a href="https://github.com/AlirezaBelal/contact-standard/blob/master/LICENSE">مجوز MIT</a>
+    <a href="https://github.com/AlirezaBelal/contact-standard" lang="en">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

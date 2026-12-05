@@ -7,7 +7,7 @@ const sample = [
 ];
 const digitMap = new Map([..."۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"].map((digit, index) => [digit, String(index % 10)]));
 const operatorPriority = ["MCI", "Irancell", "Rightel"];
-const MAX_CSV_CHARS = 1_048_576;
+const MAX_CSV_BYTES = 1_048_576;
 const MAX_CSV_ROWS = 1_000;
 
 function normalizePhone(value) {
@@ -30,17 +30,25 @@ function operatorFor(phone) {
   return "Other/Unknown";
 }
 
+class CsvInputError extends Error {
+  constructor(code, row) {
+    super(code);
+    this.code = code;
+    this.row = row;
+  }
+}
+
 function parseCsvRows(text) {
-  if (typeof text !== "string" || new TextEncoder().encode(text).length > MAX_CSV_CHARS) throw new Error("The CSV must be smaller than 1 MiB.");
+  if (typeof text !== "string" || new TextEncoder().encode(text).length > MAX_CSV_BYTES) throw new CsvInputError("size");
   const input = text.replace(/^\uFEFF/, "");
-  if (!input.trim()) throw new Error("The CSV file is empty.");
+  if (!input.trim()) throw new CsvInputError("empty");
   const rows = [];
   let row = [], cell = "", quoted = false, afterQuote = false, atCellStart = true;
   const pushRow = () => {
     row.push(cell);
     if (row.length > 1 || cell !== "" || !atCellStart) rows.push(row);
     row = []; cell = ""; afterQuote = false; atCellStart = true;
-    if (rows.length > MAX_CSV_ROWS + 1) throw new Error("The CSV can contain at most 1,000 contact rows.");
+    if (rows.length > MAX_CSV_ROWS + 1) throw new CsvInputError("rows");
   };
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
@@ -50,9 +58,9 @@ function parseCsvRows(text) {
       else cell += char;
       continue;
     }
-    if (afterQuote && char !== "," && char !== "\n" && char !== "\r") throw new Error("The CSV has characters after a closing quote.");
+    if (afterQuote && char !== "," && char !== "\n" && char !== "\r") throw new CsvInputError("quote");
     if (char === '"') {
-      if (!atCellStart) throw new Error("The CSV contains a quote outside a quoted field.");
+      if (!atCellStart) throw new CsvInputError("quote");
       quoted = true; atCellStart = false;
     } else if (char === ",") {
       row.push(cell); cell = ""; afterQuote = false; atCellStart = true;
@@ -61,21 +69,21 @@ function parseCsvRows(text) {
       pushRow();
     } else { cell += char; atCellStart = false; }
   }
-  if (quoted) throw new Error("The CSV contains an unclosed quoted field.");
+  if (quoted) throw new CsvInputError("quote");
   if (cell !== "" || row.length) pushRow();
-  if (rows.length < 2) throw new Error("The CSV needs a header row and at least one contact row.");
+  if (rows.length < 2) throw new CsvInputError("missing-rows");
   return rows;
 }
 
 function parseCsvContacts(text) {
   const rows = parseCsvRows(text);
   const headers = rows.shift();
-  if (new Set(headers).size !== headers.length) throw new Error("Duplicate CSV column names are not supported.");
+  if (new Set(headers).size !== headers.length) throw new CsvInputError("duplicate-header");
   const required = ["First Name", "Last Name", "Phone 1 - Value"];
-  if (required.some(name => !headers.includes(name))) throw new Error("Include First Name, Last Name, and Phone 1 - Value columns from the project CSV format.");
+  if (required.some(name => !headers.includes(name))) throw new CsvInputError("missing-header");
   const phoneColumns = [1, 2, 3, 4].map(index => headers.indexOf(`Phone ${index} - Value`));
   return rows.map((values, rowIndex) => {
-    if (values.length !== headers.length) throw new Error(`Record ${rowIndex + 1} has an inconsistent column count; match the header.`);
+    if (values.length !== headers.length) throw new CsvInputError("row-width", rowIndex + 1);
     const valueFor = name => { const index = headers.indexOf(name); return index < 0 ? "" : (values[index] ?? ""); };
     return {
       first: valueFor("First Name"),
@@ -144,21 +152,35 @@ if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
   const fileInput = $("contact-file"), runFile = $("run-file"), exportButton = $("export"), view = $("view");
   const metricKeys = { input: "inputRows", output: "outputRows", rejected: "rejectedRows", invalid: "invalidPhoneValues", duplicates: "duplicateNumbersWithinRows", shared: "repeatedSelectedNumbers", review: "reviewRows" };
-  const reasons = { "no-mobile": "بدون شماره معتبر", invalid: "مقدار نامعتبر", multiple: "چند گزینه معتبر", shared: "شماره تکراری بین ردیف‌ها", unnamed: "بدون نام", unknown: "گروه پیش‌شماره نامشخص" };
+  const reasons = { "no-mobile": "بدون شماره معتبر", invalid: "مقدار نامعتبر", multiple: "چند گزینه معتبر", shared: "رخداد بعدیِ شمارهٔ مشترک", unnamed: "بدون نام", unknown: "گروه پیش‌شماره نامشخص" };
   const count = new Intl.NumberFormat("fa-IR");
+  const inputErrors = {
+    "multiple-files": "هر بار فقط یک فایل CSV انتخاب کنید.",
+    size: "فایلی با حجم حداکثر ۱ مِبی‌بایت انتخاب کنید.",
+    empty: "فایل خالی است. یک CSV دارای سرستون و داده انتخاب کنید.",
+    rows: "این فایل بیش از ۱٬۰۰۰ ردیف دارد. آن را به چند فایل کوچک‌تر تقسیم کنید.",
+    quote: "علامت نقل‌قول در CSV درست بسته یا جدا نشده است. فایل را دوباره به‌صورت CSV ذخیره کنید.",
+    "missing-rows": "فایل باید یک ردیف سرستون و دست‌کم یک ردیف مخاطب داشته باشد.",
+    "duplicate-header": "نام یک یا چند ستون تکراری است. برای هر ستون یک نام یکتا بگذارید.",
+    "missing-header": "ستون‌های ‎First Name‎، ‎Last Name‎ و ‎Phone 1 - Value‎ باید در سرستون باشند.",
+    read: "فایل خوانده نشد. دوباره آن را انتخاب کنید یا نسخهٔ دیگری را امتحان کنید.",
+    encoding: "کدگذاری فایل معتبر نیست. آن را با قالب UTF-8 ذخیره کنید و دوباره تلاش کنید."
+  };
   const PAGE_SIZE = 25;
   let records = null, result = null, page = 0, generation = 0;
   const status = text => { $("status").textContent = text; };
-  const cell = (tr, text, cls, dir) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; td.dir = dir || "auto"; tr.append(td); };
+  const cell = (tr, text, cls, dir) => { const td = document.createElement("td"); td.setAttribute("role", "cell"); td.textContent = text; if (cls) td.className = cls; td.dir = dir || "auto"; tr.append(td); };
   const name = record => [record.first, record.last].filter(Boolean).join(" ") || "بدون نام";
   function clear(keepInput = false) {
     generation++; records = null; result = null; page = 0;
     if (!keepInput) fileInput.value = "";
+    if (!keepInput) $("file-name").textContent = "";
+    $("review").hidden = true;
     runFile.disabled = true; exportButton.disabled = true; view.disabled = true; view.value = "all";
     $("file-error").hidden = true; $("file-error").textContent = ""; fileInput.removeAttribute("aria-invalid");
     $("source-rows").replaceChildren(); $("result-rows").replaceChildren();
     for (const id of Object.keys(metricKeys)) $("metric-" + id).textContent = "—";
-    $("empty").hidden = false; $("empty").textContent = "فایل مجاز خود را انتخاب کنید یا نمونه ساختگی را امتحان کنید.";
+    $("empty").hidden = false; $("empty").textContent = "یک فایل مجاز انتخاب کنید یا نمونهٔ ساختگی را آزمایش کنید.";
     $("row-count").textContent = "هنوز داده‌ای پردازش نشده است.";
     $("previous").disabled = true; $("next").disabled = true;
     $("workspace").setAttribute("aria-busy", "false");
@@ -173,45 +195,88 @@ if (typeof document !== "undefined") {
     for (const outcome of visible) {
       const record = records[outcome.sourceIndex], selected = selectedByIndex.get(outcome.sourceIndex);
       const source = document.createElement("tr"), after = document.createElement("tr");
+      after.setAttribute("role", "row");
       cell(source, count.format(outcome.sourceIndex + 1)); cell(source, name(record)); cell(source, record.phones.filter(Boolean).join(" · ") || "—", "phone-values", "ltr");
-      cell(after, count.format(outcome.sourceIndex + 1)); cell(after, name(record)); cell(after, selected?.phone || "—", "phone-values", "ltr"); cell(after, selected?.operator || "—", "operator", "ltr");
+      cell(after, count.format(outcome.sourceIndex + 1)); cell(after, name(record)); cell(after, selected?.phone || "—", "phone-values", "ltr"); cell(after, selected?.operator === "Other/Unknown" ? "نامشخص" : selected?.operator || "—", "operator");
       cell(after, selected ? "پذیرفته" : "رد شده", selected ? "accepted" : "rejected");
-      cell(after, outcome.reasons.map(reason => reasons[reason]).join("؛ ") || "بدون هشدار");
+      cell(after, outcome.reasons.map(reason => reasons[reason]).join("؛ ") || "بدون هشدار", selected && outcome.review ? "warning" : "");
       $("source-rows").append(source); $("result-rows").append(after);
     }
-    $("empty").hidden = shown.length > 0; $("empty").textContent = "در این فیلتر ردیفی وجود ندارد. فیلتر دیگری انتخاب کنید.";
+    $("result-table").hidden = shown.length === 0;
+    $("source-details").hidden = shown.length === 0;
+    $("empty").hidden = shown.length > 0; $("empty").textContent = "هیچ ردیفی با این فیلتر پیدا نشد. فیلتر دیگری انتخاب کنید.";
     $("row-count").textContent = `${count.format(shown.length)} ردیف در این فیلتر · صفحه ${count.format(page + 1)} از ${count.format(Math.max(1, Math.ceil(shown.length / PAGE_SIZE)))}`;
     $("previous").disabled = page === 0; $("next").disabled = (page + 1) * PAGE_SIZE >= shown.length;
   }
   function process(label) {
-    result = processContacts(records); page = 0; view.value = "all"; view.disabled = false;
+    try {
+      result = processContacts(records);
+    } catch {
+      status("پردازش کامل نشد. دوباره تلاش کنید یا فایل دیگری انتخاب کنید.");
+      return;
+    }
+    page = 0;
+    view.value = "all";
+    view.disabled = false;
     for (const [id, key] of Object.entries(metricKeys)) $("metric-" + id).textContent = count.format(result.stats[key]);
-    exportButton.disabled = false; render(); status(label);
+    $("review").hidden = false;
+    exportButton.disabled = false;
+    render();
+    status(result.stats.outputRows === 0
+      ? "هیچ ردیفی پذیرفته نشد. دلیل رد را بررسی کنید. فایل خروجی فقط سرستون دارد."
+      : result.stats.rejectedRows > 0
+        ? `${label} ${count.format(result.stats.rejectedRows)} ردیف رد شد.`
+        : label);
   }
-  fileInput.addEventListener("change", async () => {
-    const file = fileInput.files?.[0]; clear(true);
-    if (!file) { status("فایلی انتخاب نشده است."); return; }
+  async function selectFile(files) {
+    const file = files?.[0];
+    clear(true);
+    $("file-name").textContent = file?.name || "";
+    if (!file) { status("هنوز فایلی انتخاب نشده است."); return; }
     const ticket = generation;
     status("در حال خواندن فایل در همین تب…"); $("workspace").setAttribute("aria-busy", "true");
     try {
-      if (file.size > MAX_CSV_CHARS) throw new Error("Choose a CSV file no larger than 1 MiB.");
+      if (files.length > 1) throw new CsvInputError("multiple-files");
+      if (file.size > MAX_CSV_BYTES) throw new CsvInputError("size");
       let buffer;
-      try { buffer = await file.arrayBuffer(); } catch { throw new Error("Unable to read this file. Choose the CSV again or use another local copy."); }
+      try { buffer = await file.arrayBuffer(); } catch { throw new CsvInputError("read"); }
       if (ticket !== generation) return;
       let text;
       try { text = new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
-      catch { throw new Error("Save the CSV using UTF-8 encoding and try again."); }
+      catch { throw new CsvInputError("encoding"); }
       records = parseCsvContacts(text); runFile.disabled = false;
-      $("empty").textContent = "فایل معتبر است. برای نمایش نتیجه، پردازش محلی را شروع کنید.";
-      status(`${count.format(records.length)} ردیف آماده پردازش محلی است. هیچ فایلی آپلود نشده است.`);
+      $("empty").textContent = "فایل معتبر است. برای دیدن نتیجه، «پردازش فایل» را بزنید.";
+      status(`${count.format(records.length)} ردیف برای پردازش آماده است. فایل به سرور ارسال نشده است.`);
     } catch (error) {
       if (ticket !== generation) return;
       records = null; fileInput.setAttribute("aria-invalid", "true");
-      $("file-error").textContent = error instanceof Error && !(error instanceof TypeError) ? error.message : "Unable to read this file. Choose a UTF-8 CSV and try again.";
+      $("file-error").textContent = error instanceof CsvInputError
+        ? error.code === "row-width"
+          ? `تعداد ستون‌های ردیف دادهٔ ${count.format(error.row)} با سرستون یکسان نیست.`
+          : inputErrors[error.code]
+        : inputErrors.read;
       $("file-error").hidden = false; status("فایل پذیرفته نشد. راهنمای خطا را بررسی کنید.");
     } finally { if (ticket === generation) $("workspace").setAttribute("aria-busy", "false"); }
+  }
+  fileInput.addEventListener("change", () => selectFile(fileInput.files));
+  const dropZone = $("drop-zone");
+  dropZone.addEventListener("dragover", event => {
+    if (!event.dataTransfer.types.includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    dropZone.setAttribute("data-dragging", "");
   });
-  $("run").addEventListener("click", () => { clear(); records = sample; process("نمونه ساختگی پردازش شد. این ردیف‌ها متعلق به افراد واقعی نیستند."); });
+  dropZone.addEventListener("dragleave", event => {
+    if (!dropZone.contains(event.relatedTarget)) dropZone.removeAttribute("data-dragging");
+  });
+  dropZone.addEventListener("drop", event => {
+    dropZone.removeAttribute("data-dragging");
+    if (!event.dataTransfer.files.length) return;
+    event.preventDefault();
+    fileInput.value = "";
+    selectFile(event.dataTransfer.files);
+  });
+  $("run").addEventListener("click", () => { clear(); records = sample; process("نمونهٔ ساختگی پردازش شد. این ردیف‌ها به افراد واقعی تعلق ندارند."); });
   runFile.addEventListener("click", () => { if (records) process("پردازش محلی کامل شد. خروجی و هشدارها را پیش از دانلود بررسی کنید."); });
   view.addEventListener("change", () => { page = 0; render(); });
   $("previous").addEventListener("click", () => { page--; render(); });
@@ -221,8 +286,9 @@ if (typeof document !== "undefined") {
     const url = URL.createObjectURL(new Blob([buildOutputCsv(result.selected)], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a"); link.href = url; link.download = "normalized-contacts.csv"; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status("دانلود آماده شد. خروجی یک نسخه محلی از داده است؛ آن را در محل امن نگه دارید.");
+    status("خروجی CSV آماده شد. فایل دریافتی را در محل امن نگه دارید.");
   });
-  $("reset").addEventListener("click", () => { clear(); status("فضای کار پاک شد. برای شروع فایل جدیدی انتخاب کنید."); $("reset").focus(); });
+  $("reset").addEventListener("click", () => { clear(); status("فضای کار پاک شد. می‌توانید فایل دیگری انتخاب کنید."); $("reset").focus(); });
   clear();
+  for (const control of [fileInput, $("run"), $("reset")]) control.disabled = false;
 }

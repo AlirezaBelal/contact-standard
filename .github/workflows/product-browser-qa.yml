@@ -11,48 +11,66 @@ jobs:
   chromium:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    name: ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
       - name: Install isolated QA tooling
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1 @axe-core/playwright@4.10.2
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps "$QA_ENGINE"
       - name: Serve product and real CSV tool
         run: python3 -m http.server 8765 --directory docs > /tmp/contact-site.log 2>&1 &
-      - name: Chromium seven-width import, export, privacy and visual checks
+      - name: Seven-width import, export, privacy and visual checks
         run: node tests/product-visual-qa.mjs
+      - name: Compare cold sample interaction at 375 CSS pixels
+        if: matrix.engine == 'chromium' && github.event_name == 'pull_request'
+        run: |
+          # This commit contains the original baseline docs after the privacy rewrite.
+          git fetch --depth=1 origin 7aa529ffe8e57972282dff6e92d55568e64e0baa
+          test "$(git rev-parse FETCH_HEAD:docs)" = 6c9d37103fb6bdfede9b19a3b70291426ae34b51
+          before="$RUNNER_TEMP/contact-before"
+          mkdir -p "$before"
+          git archive FETCH_HEAD docs | tar -x -C "$before"
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory "$before/docs" > /tmp/contact-before.log 2>&1 &
+          node tests/cold-interaction-qa.mjs http://127.0.0.1:8767/ http://127.0.0.1:8765/
       - name: Wait for exact production release
-        if: github.event_name != 'pull_request'
+        if: matrix.engine == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           node --input-type=module <<'JS'
           import {readFile} from 'node:fs/promises';
-          const paths=['index.html','style.css','app.js'];
-          const expected=await Promise.all(paths.map(p=>readFile('docs/'+p,'utf8')));
+          const paths=['index.html','rules.html','guide.html','cli.html','privacy.html','about.html','style.css','app.js','copy.js','favicon.svg','fonts/Vazirmatn-Variable.woff2','fonts/OFL.txt'];
+          const expected=await Promise.all(paths.map(p=>readFile('docs/'+p)));
           let ready=false;
           for(let attempt=0;attempt<120;attempt++){
             try{
-              const actual=await Promise.all(paths.map(async p=>{const r=await fetch('https://alirezabelal.github.io/iran-contact-data-pipeline/'+p+'?qa='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}));
-              if(actual.every((s,i)=>s.replace(/\r\n/g,'\n').replace(/^\uFEFF/,'')===expected[i].replace(/\r\n/g,'\n').replace(/^\uFEFF/,''))){ready=true;break;}
+              const actual=await Promise.all(paths.map(async p=>{const r=await fetch('https://alirezabelal.github.io/contact-standard/'+p+'?qa='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return Buffer.from(await r.arrayBuffer());}));
+              if(actual.every((bytes,i)=>bytes.equals(expected[i]))){ready=true;break;}
             }catch{}
             await new Promise(r=>setTimeout(r,10000));
           }
           if(!ready)throw new Error('Production does not match this release');
           JS
       - name: Verify real production tool in Chromium
-        if: github.event_name != 'pull_request'
+        if: matrix.engine == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
-          PRODUCT_URL: https://alirezabelal.github.io/iran-contact-data-pipeline/
+          PRODUCT_URL: https://alirezabelal.github.io/contact-standard/
           QA_OUTPUT: qa-artifacts/production
         run: node tests/product-visual-qa.mjs
       - name: Save synthetic-only evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: contact-browser-qa-${{ github.run_attempt }}
+          name: contact-browser-qa-${{ matrix.engine }}-${{ github.run_attempt }}
           path: qa-artifacts/
           retention-days: 14

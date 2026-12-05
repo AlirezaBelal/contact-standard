@@ -14,6 +14,23 @@ WORKFLOW = ROOT / ".github" / "workflows" / "sync-huggingface.yml"
 
 
 class PublicationSafetyTests(unittest.TestCase):
+    def test_pages_deploy_requires_master_and_explicit_manual_confirmation(self):
+        pages = (WORKFLOW.parent / "pages.yml").read_text(encoding="utf-8")
+        verify, deploy = pages.split("\n  deploy:\n", 1)
+        self.assertIn("default: false", verify)
+        self.assertNotIn("pages: write", verify)
+        self.assertIn("github.ref == 'refs/heads/master' &&", deploy)
+        self.assertIn("github.event_name == 'push'", deploy)
+        self.assertIn(
+            "github.event_name == 'workflow_dispatch' && inputs.confirm_deployment == true",
+            deploy,
+        )
+        self.assertIn("name: github-pages", deploy)
+        self.assertEqual(pages.count("persist-credentials: false"), 2)
+        for line in pages.splitlines():
+            if "uses: actions/" in line:
+                self.assertRegex(line, r"@[0-9a-f]{40}(?:\s|$)")
+
     def test_manual_static_upload_stages_only_reviewed_files_and_deletes_exact_old_paths(
         self,
     ):

@@ -6,18 +6,18 @@ README = Path(__file__).with_name("README.md").read_text(encoding="utf-8")
 
 setup(
     name="iran-contact-data-pipeline",
-    version="0.2.0",
+    version="1.0.0",
     description=(
-        "CLI pipeline for normalizing Iranian contact data and selecting "
+        "Contact Standard CLI for normalizing Iranian contact data and selecting "
         "a preferred mobile number."
     ),
     long_description=README,
     long_description_content_type="text/markdown",
-    url="https://github.com/AlirezaBelal/iran-contact-data-pipeline",
+    url="https://github.com/AlirezaBelal/contact-standard",
     project_urls={
         "Portfolio": "https://alirezabelal.github.io/",
-        "Source": "https://github.com/AlirezaBelal/iran-contact-data-pipeline",
-        "Security": "https://github.com/AlirezaBelal/iran-contact-data-pipeline/blob/master/SECURITY.md",
+        "Source": "https://github.com/AlirezaBelal/contact-standard",
+        "Security": "https://github.com/AlirezaBelal/contact-standard/blob/master/SECURITY.md",
     },
     license="MIT",
     package_dir={"": "src"},
@@ -28,13 +28,13 @@ setup(
         "exceptions",
         "utils",
     ],
-    install_requires=["pandas>=1.5,<3.0"],
+    install_requires=["pandas>=2.3.3,<3.0"],
     entry_points={
         "console_scripts": [
             "contact-cleaner=cli:main",
         ],
     },
-    python_requires=">=3.9",
+    python_requires=">=3.11",
     keywords=[
         "contact-normalization",
         "data-cleaning",
@@ -47,6 +47,10 @@ setup(
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
         "Operating System :: OS Independent",
     ],
 )

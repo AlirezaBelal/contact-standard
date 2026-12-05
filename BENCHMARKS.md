@@ -47,3 +47,14 @@ benchmark; the measurements above still describe the instrumented Python core.
 The working GitHub Pages CSV tool is separate from the historical generated preview.
 Its browser limit remains 1 MiB / 1,000 records; no browser throughput claims are
 inferred from the Python measurements above. Browser tables paginate 25 rows.
+
+## Browser layout and loading
+
+Run `node tests/product-visual-qa.mjs` with the QA tools installed as in
+`.github/workflows/product-browser-qa.yml`. It records the initial LCP and CLS
+when the browser exposes those entries and verifies seven CSS viewport widths.
+Use fresh browser contexts and the same server and network profile to compare
+revisions. Keep local measurements and production navigation traces distinct
+because origin response time and connection behavior affect production LCP.
+The locally hosted variable Vazirmatn WOFF2 is 111,152 bytes and uses
+`font-display: swap`.

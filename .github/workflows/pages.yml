@@ -8,6 +8,11 @@ on:
     branches: [master]
     paths: ['docs/**', 'tests/browser_demo.test.cjs', 'tests/test_browser_parity.py', '.github/workflows/pages.yml']
   workflow_dispatch:
+    inputs:
+      confirm_deployment:
+        description: Publish the reviewed master commit to GitHub Pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,11 +21,13 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
       - run: node --test tests/browser_demo.test.cjs
@@ -30,13 +37,24 @@ jobs:
         run: |
           test -f docs/index.html
           test -f docs/app.js
+          test -f docs/copy.js
           test -f docs/style.css
+          for page in rules guide cli privacy about; do
+            test -f "docs/$page.html"
+            grep -q "connect-src 'none'" "docs/$page.html"
+          done
           grep -q "connect-src 'none'" docs/index.html
   deploy:
-    if: github.event_name != 'pull_request'
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.confirm_deployment == true))
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -45,17 +63,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
+          persist-credentials: false
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           name: github-pages-${{ github.run_attempt }}
           path: docs
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
           timeout: 1200000
