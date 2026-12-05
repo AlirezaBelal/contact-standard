@@ -6,7 +6,7 @@ on:
     paths: ['docs/**', 'tests/browser_demo.test.cjs', 'tests/test_browser_parity.py', '.github/workflows/pages.yml']
   pull_request:
     branches: [master]
-    paths: ['docs/**', 'tests/browser_demo.test.cjs', 'tests/test_browser_parity.py', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'tests/browser_demo.test.cjs', 'tests/test_browser_parity.py', '.github/workflows/pages.yml', '.github/dependabot.yml']
   workflow_dispatch:
     inputs:
       confirm_deployment:
