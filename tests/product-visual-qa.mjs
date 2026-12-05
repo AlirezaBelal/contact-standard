@@ -147,7 +147,7 @@ try{for(const width of [320,375,390,768,1024,1440,1920]){
   }
   if(path==='about.html'){
    assert.equal(await page.title(),'درباره ما | مخاطب‌یار');
-   assert.equal(await page.locator('main a.button.primary').getAttribute('href'),'https://alirezabelal.github.io/');
+   assert.equal(await page.locator('main a.button.primary').getAttribute('href'),'https://alirezabelal.ir/');
    assert.equal(await page.locator('main a.button.secondary').getAttribute('href'),'https://github.com/AlirezaBelal/contact-standard');
   }
   titles.add(await page.title());

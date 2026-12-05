@@ -7,11 +7,11 @@
 
 Contact Standard normalizes Iranian mobile numbers in contact CSV files. Use the Persian RTL workbench in your browser or the local Python CLI. The workbench lets you inspect rejected rows and warnings before exporting the accepted records.
 
-[Open the web workbench](https://alirezabelal.github.io/contact-standard/) · [راهنمای فارسی](README.fa.md) · [Technical reference](DEVELOPMENT.md)
+[Open the web workbench](https://alirezabelal.ir/contact-standard/) · [راهنمای فارسی](README.fa.md) · [Technical reference](DEVELOPMENT.md)
 
-[About Contact Standard](https://alirezabelal.github.io/contact-standard/about.html) · [Creator’s website](https://alirezabelal.github.io/)
+[About Contact Standard](https://alirezabelal.ir/contact-standard/about.html) · [Creator’s website](https://alirezabelal.ir/)
 
-The site also provides a [user guide](https://alirezabelal.github.io/contact-standard/guide.html) and a [reference for processing rules and review warnings](https://alirezabelal.github.io/contact-standard/rules.html).
+The site also provides a [user guide](https://alirezabelal.ir/contact-standard/guide.html) and a [reference for processing rules and review warnings](https://alirezabelal.ir/contact-standard/rules.html).
 
 ![Contact Standard browser workbench with synthetic review results](media/workbench.png)
 
