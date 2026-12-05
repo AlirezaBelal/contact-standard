@@ -60,7 +60,7 @@ Browser processing stays in the current tab. The workbench has no contact upload
 
 | Location | Purpose |
 | --- | --- |
-| `docs/` | Static five-page website, browser workbench and local font |
+| `docs/` | Six static pages covering the workbench, rules, guide, CLI, privacy, and About, with a locally hosted font |
 | `src/` | Python normalization core and CLI |
 | `tests/` | Unit, parity, browser, privacy and publication checks |
 | `examples/`, `benchmarks/` | Synthetic sample and benchmark |

@@ -6,7 +6,7 @@
 - Audit resolved runtime and build dependencies across the supported Python matrix.
 - Consolidate the Pages, artifact, Node and Python Action upgrades using immutable pins.
 
-- Organize processing, rules, guide, CLI, and privacy in five standalone pages.
+- Organize the workbench, rules, guide, CLI, privacy, and About in six standalone pages.
 - Add copyable CLI commands and documented synthetic output.
 - Put file selection and the synthetic sample at the top of the Persian RTL workbench.
 - Show record status and reasons in a responsive review layout with local export.

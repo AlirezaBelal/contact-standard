@@ -1,9 +1,9 @@
 # Contact Standard v1.0.0 — مخاطب‌یار
 
-First stable release, pending owner acceptance and release authorization.
+Draft notes for the first stable release. The owner approved the visual design. Functional acceptance and release authorization are pending.
 
 - Persian RTL workbench with local drag-and-drop, validation, review reasons, filtering and CSV export.
-- Dedicated rules, guide, CLI and privacy pages, including copyable installation commands.
+- Six pages covering the workbench, rules, guide, CLI, privacy, and About. The CLI page offers copyable commands. About introduces the product and creator and links to the source and MIT license.
 - Python 3.11+ CLI with atomic output handling and tested browser/Python normalization parity.
 - Local Vazirmatn under OFL. GitHub Pages serves the static site without a contact upload endpoint.
 
